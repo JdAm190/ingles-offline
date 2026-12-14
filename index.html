@@ -2,125 +2,86 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>Inglés desde Cero - Offline</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>Misiones de Inglés — 1 Hora Guiada</title>
   <link rel="stylesheet" href="style.css" />
-  <link rel="manifest" href="manifest.json" />
 </head>
 <body>
-  <header class="top-bar">
-    <div>
-      <h1>Inglés sin Frustración</h1>
-      <p class="subtitle">Modo 100% Offline • Desde Cero</p>
+  <!-- Cronómetro fijo siempre visible sin importar la pestaña -->
+  <header class="sticky-hud" id="stickyHud">
+    <div class="hud-top">
+      <div class="hud-brand">
+        <span class="badge-online">MODO ONLINE • MISIONES</span>
+        <strong id="hudMissionName">Misión 1: Oído y Voz</strong>
+      </div>
+      <div class="hud-stats">
+        <span class="pill" id="hudStreak">🔥 Racha: 0 días</span>
+        <span class="pill" id="hudWeekly">📅 Semanal: 0/4</span>
+      </div>
     </div>
-    <div class="streak-badge" title="Días completados">
-      🔥 <span id="streak-count">0</span>
+
+    <div class="hud-clocks">
+      <div class="clock-box">
+        <span class="clock-label">Misión actual</span>
+        <strong class="clock-value" id="missionCountdown">20:00</strong>
+      </div>
+      <div class="clock-box">
+        <span class="clock-label">Sesión (60 min)</span>
+        <strong class="clock-value" id="sessionElapsed">00:00 / 60:00</strong>
+      </div>
+      <div class="hud-controls">
+        <button id="btnStartPause" class="btn btn-primary">▶ Iniciar</button>
+        <button id="btnResetSession" class="btn btn-ghost">↺ Reiniciar</button>
+        <button id="btnTestAlert" class="btn btn-ghost" title="Probar alerta de cambio">🔔</button>
+      </div>
+    </div>
+
+    <div class="mission-progress-track">
+      <div class="mission-progress-fill" id="missionProgressBar"></div>
+    </div>
+
+    <div class="alert-banner hidden" id="missionAlertBanner" role="alert">
+      <span id="missionAlertText">¡Tiempo cumplido! Siguiente misión desbloqueada.</span>
+      <button id="btnAcknowledgeAlert" class="btn btn-sm btn-accent">Continuar</button>
     </div>
   </header>
 
-  <!-- Navegación principal -->
-  <nav class="tabs">
-    <button class="tab-btn active" data-tab="sesion">⏱️ Sesión</button>
-    <button class="tab-btn" data-tab="pimsleur">🗣️ Oído y Voz</button>
-    <button class="tab-btn" data-tab="dialogos">🎧 Diálogos</button>
-    <button class="tab-btn" data-tab="ruta">🗺️ Ruta 6M</button>
-  </nav>
+  <main class="container">
+    <!-- Selector de Misiones / Pestañas -->
+    <nav class="mission-tabs" aria-label="Misiones de la hora">
+      <button class="tab-btn active" data-mission="0">1. Oído y Voz (20m)</button>
+      <button class="tab-btn" data-mission="1" id="tabBtn1">2. Música (15m)</button>
+      <button class="tab-btn" data-mission="2" id="tabBtn2">3. Video/Serie (15m)</button>
+      <button class="tab-btn" data-mission="3" id="tabBtn3">4. 100 Palabras (10m)</button>
+    </nav>
 
-  <main>
-    <!-- PESTAÑA 1: SESIÓN GUIADA -->
-    <section id="tab-sesion" class="tab-content active">
-      <div class="card hero-card">
-        <h2>Tu Rutina Diaria Guiada</h2>
-        <p class="muted">Sin buscar videos ni distraerte. Dale Play y sigue los 3 bloques.</p>
-        
-        <div class="duration-selector">
-          <button class="dur-btn active" data-minutes="30">30 Minutos (10-10-10)</button>
-          <button class="dur-btn" data-minutes="60">60 Minutos (20-20-20)</button>
-        </div>
+    <!-- Panel de Misión Activa -->
+    <section class="card mission-panel" id="missionPanel"></section>
 
-        <div class="timer-display">
-          <div id="block-label" class="block-tag">Bloque 1: Oído y Voz</div>
-          <div id="timer-clock" class="clock">10:00</div>
-          <div class="progress-bar-bg">
-            <div id="session-progress" class="progress-bar-fill"></div>
-          </div>
+    <!-- Panel de Misiones Semanales y Ciclo de Rotación -->
+    <section class="card secondary-grid">
+      <div>
+        <h2>Misiones Semanales y Ciclo</h2>
+        <p class="muted">
+          Se intercala un núcleo de repaso con rotación de ciclo para evitar aburrirte sin perder retención.
+        </p>
+        <div class="cycle-row">
+          <span class="pill" id="cycleLabel">Ciclo actual: Semana 1</span>
+          <button id="btnNextCycle" class="btn btn-sm btn-ghost">Rotar siguiente ciclo ↻</button>
         </div>
-
-        <div class="controls-row">
-          <button id="btn-start-session" class="btn-primary">▶ Iniciar Sesión</button>
-          <button id="btn-next-block" class="btn-secondary">Siguiente Bloque ⏭</button>
-        </div>
+        <ul class="weekly-list" id="weeklyMissionsList"></ul>
       </div>
 
-      <div class="card">
-        <h3>Estructura de hoy</h3>
-        <ul class="block-list" id="block-steps-list">
-          <li id="step-1" class="active-step">
-            <strong>1. Oído y Voz (Pimsleur):</strong> Escucha en español, responde en voz alta en la pausa y verifica.
-          </li>
-          <li id="step-2">
-            <strong>2. Reflejo Rápido:</strong> Repite frases de supervivencia a velocidad lenta y normal.
-          </li>
-          <li id="step-3">
-            <strong>3. Inmersión en Diálogos:</strong> Escucha conversaciones reales primero sin leer y luego leyendo.
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- PESTAÑA 2: ENTRENADOR OÍDO Y VOZ (TIPO PIMSLEUR AUTOMÁTICO) -->
-    <section id="tab-pimsleur" class="tab-content">
-      <div class="card">
-        <div class="row-between">
-          <span class="badge" id="lesson-selector-label">Lección 1: Primer Contacto</span>
-          <select id="lesson-select" class="select-input"></select>
+      <div>
+        <h2>Guía de Frecuencia (Video Base)</h2>
+        <p class="muted">
+          Empieza por las <strong>100 palabras más comunes</strong> en contexto y anota en papel las expresiones clave antes de escalar a 500 y 1.000+.
+        </p>
+        <div class="checklist-box">
+          <p><strong>Hoy te toca:</strong></p>
+          <p id="todayFocusText" class="highlight-text"></p>
         </div>
-
-        <div class="trainer-box">
-          <div id="trainer-status" class="status-pill">Listo para entrenar</div>
-          <p id="prompt-es" class="prompt-text">Presiona "Auto-Play Lección" para empezar</p>
-          <p id="prompt-en" class="answer-text blurred">---</p>
-          <p id="prompt-phonetic" class="phonetic-text"></p>
-        </div>
-
-        <div class="controls-grid">
-          <button id="btn-auto-pimsleur" class="btn-primary">▶ Auto-Play Lección</button>
-          <button id="btn-stop-audio" class="btn-danger">⏹ Detener</button>
-          <button id="btn-repeat-one" class="btn-secondary">🔁 Repetir Frase</button>
-          <button id="btn-toggle-blur" class="btn-secondary">👁️ Mostrar / Ocultar Inglés</button>
-        </div>
-        <p class="tip-text">💡 <strong>Regla de oro:</strong> Cuando escuches la instrucción en español, dilo en voz alta durante los 4 segundos de silencio antes de oír la respuesta.</p>
-      </div>
-    </section>
-
-    <!-- PESTAÑA 3: DIÁLOGOS REALES (INMERSIÓN) -->
-    <section id="tab-dialogos" class="tab-content">
-      <div class="card">
-        <div class="row-between">
-          <h3>Inmersión Auditiva</h3>
-          <select id="dialogue-select" class="select-input"></select>
-        </div>
-
-        <div class="controls-row">
-          <button id="btn-play-dialogue" class="btn-primary">▶ Escuchar Diálogo Completo</button>
-          <button id="btn-speed-dialogue" class="btn-secondary">Velocidad: 1.0x</button>
-        </div>
-        <div class="controls-row">
-          <button id="btn-hide-en" class="btn-secondary">🙈 Ocultar Inglés (Solo Oído)</button>
-          <button id="btn-hide-es" class="btn-secondary">🇪🇸 Ocultar Español</button>
-        </div>
-
-        <div id="dialogue-lines" class="dialogue-container"></div>
-      </div>
-    </section>
-
-    <!-- PESTAÑA 4: RUTA DE 6 MESES -->
-    <section id="tab-ruta" class="tab-content">
-      <div class="card">
-        <h3>Plan de 6 Meses (Método del Video)</h3>
-        <p class="muted">Marca cada hito conforme avances. Tu progreso se guarda en este celular.</p>
-        <div id="roadmap-list" class="roadmap-container"></div>
       </div>
     </section>
   </main>
