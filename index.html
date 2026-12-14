@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b1220" />
-  <title>Misiones de Inglés — 1 Hora Guiada</title>
+  <title>Misiones de Inglés — Plan 6 Meses</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -12,11 +12,12 @@
   <header class="sticky-hud" id="stickyHud">
     <div class="hud-top">
       <div class="hud-brand">
-        <span class="badge-online">MODO ONLINE • MISIONES</span>
+        <span class="badge-online">PLAN 6 MESES • MISIONES</span>
         <strong id="hudMissionName">Misión 1: Oído y Voz</strong>
       </div>
       <div class="hud-stats">
-        <span class="pill" id="hudStreak">🔥 Racha: 0 días</span>
+        <span class="pill" id="hudMonthBadge">🗓️ Mes 1 de 6</span>
+        <span class="pill" id="hudStreak">🔥 Racha: 1 día(s)</span>
         <span class="pill" id="hudWeekly">📅 Semanal: 0/4</span>
       </div>
     </div>
@@ -53,18 +54,38 @@
       <button class="tab-btn active" data-mission="0">1. Oído y Voz (20m)</button>
       <button class="tab-btn" data-mission="1" id="tabBtn1">2. Música (15m)</button>
       <button class="tab-btn" data-mission="2" id="tabBtn2">3. Video/Serie (15m)</button>
-      <button class="tab-btn" data-mission="3" id="tabBtn3">4. 100 Palabras (10m)</button>
+      <button class="tab-btn" data-mission="3" id="tabBtn3">4. Palabras y Editor (10m)</button>
     </nav>
 
     <!-- Panel de Misión Activa -->
     <section class="card mission-panel" id="missionPanel"></section>
+
+    <!-- Hoja de Ruta de 6 Meses y Progreso -->
+    <section class="card" id="sixMonthRoadmapCard">
+      <div class="cycle-row">
+        <div>
+          <h2>Ruta Completa de 6 Meses (Objetivo del Video)</h2>
+          <p class="muted" id="monthPhaseSubtitle"></p>
+        </div>
+        <div class="hud-controls">
+          <button id="btnPrevMonth" class="btn btn-sm btn-ghost">← Mes anterior</button>
+          <button id="btnNextMonth" class="btn btn-sm btn-accent">Avanzar al siguiente mes →</button>
+        </div>
+      </div>
+
+      <div class="mission-progress-track" style="margin: 10px 0 12px; border-radius: 999px;">
+        <div class="mission-progress-fill" id="sixMonthProgressBar"></div>
+      </div>
+
+      <div class="checklist-box" id="monthDetailBox"></div>
+    </section>
 
     <!-- Panel de Misiones Semanales y Ciclo de Rotación -->
     <section class="card secondary-grid">
       <div>
         <h2>Misiones Semanales y Ciclo</h2>
         <p class="muted">
-          Se intercala un núcleo de repaso con rotación de ciclo para evitar aburrirte sin perder retención.
+          Se intercala un núcleo de repaso con rotación de ciclo para mantener la constancia sin agotarte.
         </p>
         <div class="cycle-row">
           <span class="pill" id="cycleLabel">Ciclo actual: Semana 1</span>
@@ -74,9 +95,9 @@
       </div>
 
       <div>
-        <h2>Guía de Frecuencia (Video Base)</h2>
+        <h2>Enfoque de Hoy según tu Mes</h2>
         <p class="muted">
-          Empieza por las <strong>100 palabras más comunes</strong> en contexto y anota en papel las expresiones clave antes de escalar a 500 y 1.000+.
+          La app adapta la exigencia de subtítulos, método y meta de palabras según el mes en el que estés.
         </p>
         <div class="checklist-box">
           <p><strong>Hoy te toca:</strong></p>
