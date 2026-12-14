@@ -800,3 +800,11 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
 updateHUD();
 renderMissionPanel();
 renderRoadmap();
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch((err) => {
+      console.warn("Error al registrar Service Worker:", err);
+    });
+  });
+}
