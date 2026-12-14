@@ -1,372 +1,595 @@
-// ==========================================
-// 1. BASE DE DATOS PRECARGADA (DESDE CERO)
-// ==========================================
-const LESSONS = [
+const STORAGE_KEY = "ingles_misiones_online_v1";
+
+const MISSIONS = [
+  {
+    id: 0,
+    minutes: 20,
+    shortTitle: "Oído y Voz",
+    title: "Misión 1: Oído y Voz (Pimsleur + Pronunciación)"
+  },
   {
     id: 1,
-    title: "Lección 1: Primer Contacto y Supervivencia",
-    items: [
-      { es: "Disculpa, ¿hablas español?", en: "Excuse me, do you speak Spanish?", ph: "Ex-kiús mi, du yu spik Spánish?" },
-      { es: "No entiendo muy bien.", en: "I don't understand very well.", ph: "Ai dont ander-stánd veri uél" },
-      { es: "¿Puedes hablar más despacio, por favor?", en: "Can you speak slower, please?", ph: "Can yu spik sló-uer, plis?" },
-      { es: "Estoy aprendiendo inglés.", en: "I am learning English.", ph: "Ai am lér-ning Ínglish" },
-      { es: "¿Cómo estás hoy?", en: "How are you doing today?", ph: "Jau ar yu dú-in tudéi?" },
-      { es: "Estoy muy bien, gracias. ¿Y tú?", en: "I'm doing great, thanks. And you?", ph: "Aim dú-in gréit, zenks. And yu?" },
-      { es: "¿De dónde eres?", en: "Where are you from?", ph: "Uér ar yu from?" },
-      { es: "Soy de Colombia.", en: "I am from Colombia.", ph: "Ai am from Colómbia" }
-    ]
+    minutes: 15,
+    shortTitle: "Música",
+    title: "Misión 2: Música en Inglés con Letra y Vocabulario"
   },
   {
     id: 2,
-    title: "Lección 2: Pedir Ayuda y Ubicación",
-    items: [
-      { es: "¿Dónde está el baño?", en: "Where is the bathroom?", ph: "Uér is de báz-rum?" },
-      { es: "¿Cuánto cuesta esto?", en: "How much does this cost?", ph: "Jau mach das dis cost?" },
-      { es: "Necesito ayuda con esto.", en: "I need help with this.", ph: "Ai nid jelp uiz dis" },
-      { es: "¿A qué hora empieza?", en: "What time does it start?", ph: "Uát táim das it start?" },
-      { es: "No tengo señal en mi teléfono.", en: "I have no signal on my phone.", ph: "Ai jav no síg-nal on mai fóun" },
-      { es: "¿Puedes repetir eso, por favor?", en: "Could you repeat that, please?", ph: "Cud yu ri-pít dat, plis?" }
-    ]
+    minutes: 15,
+    shortTitle: "Video / Serie",
+    title: "Misión 3: Video / Serie (Apoyo Subtítulos ES)"
   },
   {
     id: 3,
-    title: "Lección 3: Trabajo y Rutina Diaria",
-    items: [
-      { es: "Tengo que trabajar temprano mañana.", en: "I have to work early tomorrow.", ph: "Ai jav tu uérk ér-li tumó-rou" },
-      { es: "¿Qué estás haciendo ahora?", en: "What are you doing right now?", ph: "Uát ar yu dú-in ráit náu?" },
-      { es: "Voy para mi casa.", en: "I am going home.", ph: "Ai am gó-in jóum" },
-      { es: "Dame un segundo, por favor.", en: "Give me one second, please.", ph: "Guiv mi uán sé-cond, plis" },
-      { es: "Eso tiene mucho sentido.", en: "That makes a lot of sense.", ph: "Dat méiks a lot of sens" },
-      { es: "Hablamos más tarde.", en: "Talk to you later.", ph: "Tok tu yu léi-ter" }
-    ]
+    minutes: 10,
+    shortTitle: "100 Palabras",
+    title: "Misión 4: 100 Palabras + Lápiz y Papel + Editor"
   }
 ];
 
-const DIALOGUES = [
+const PIMSLEUR_DRILLS = [
   {
-    id: 1,
-    title: "Diálogo 1: En una cafetería (Velocidad Natural)",
-    lines: [
-      { speaker: "Barista", en: "Hi there! What can I get started for you today?", es: "¡Hola! ¿Qué te puedo ir preparando hoy?" },
-      { speaker: "Tú", en: "Hi! Could I get a large black coffee, please?", es: "¡Hola! ¿Me das un café negro grande, por favor?" },
-      { speaker: "Barista", en: "Sure thing. Anything else? Maybe some water?", es: "Claro que sí. ¿Algo más? ¿Tal vez algo de agua?" },
-      { speaker: "Tú", en: "No, that's all for now. How much is it?", es: "No, eso es todo por ahora. ¿Cuánto es?" },
-      { speaker: "Barista", en: "It's four dollars and fifty cents.", es: "Son cuatro dólares con cincuenta centavos." }
-    ]
+    promptEs: "Di en voz alta: 'Yo quiero aprender inglés hoy.'",
+    targetEn: "I want to learn English today",
+    meaningEs: "Quiero aprender inglés hoy."
   },
   {
-    id: 2,
-    title: "Diálogo 2: Conociendo a alguien nuevo",
-    lines: [
-      { speaker: "Alex", en: "Hey, I'm Alex. Nice to meet you!", es: "Hola, soy Alex. ¡Mucho gusto!" },
-      { speaker: "Tú", en: "Nice to meet you too. My name is Julian.", es: "Mucho gusto también. Mi nombre es Julian." },
-      { speaker: "Alex", en: "Your English is pretty good. Where did you learn?", es: "Tu inglés es bastante bueno. ¿Dónde aprendiste?" },
-      { speaker: "Tú", en: "Thanks! I'm still practicing every day on my phone.", es: "¡Gracias! Todavía practico todos los días en mi teléfono." }
-    ]
+    promptEs: "Di en voz alta: '¿Puedes ayudarme con esta palabra?'",
+    targetEn: "Can you help me with this word",
+    meaningEs: "¿Puedes ayudarme con esta palabra?"
+  },
+  {
+    promptEs: "Di en voz alta: 'Yo trabajo aquí y estudio cada día.'",
+    targetEn: "I work here and study every day",
+    meaningEs: "Trabajo aquí y estudio cada día."
+  },
+  {
+    promptEs: "Di en voz alta: 'No entiendo esto, ¿puedes repetir?'",
+    targetEn: "I do not understand this, can you repeat",
+    meaningEs: "No entiendo esto, ¿puedes repetir?"
   }
 ];
 
-const ROADMAP = [
-  { id: "m1", text: "Mes 1: Completar 30 sesiones de 30 min sin traducir reglas gramaticales." },
-  { id: "m2", text: "Mes 2: Dominar las 100 frases más comunes y repetirlas en voz alta sin mirar." },
-  { id: "m3", text: "Mes 3: Escuchar diálogos completos ocultando el texto en español." },
-  { id: "m4", text: "Mes 4: Ver escenas cortas de series en inglés con subtítulos en inglés." },
-  { id: "m5", text: "Mes 5: Entender el 80% de los diálogos sin leer subtítulos." },
-  { id: "m6", text: "Mes 6: Tener tu primera conversación real de 10 minutos en inglés." }
+// Reproductores online integrados (con rotación por ciclo y enlace directo de respaldo)
+const MUSIC_TRACKS = [
+  {
+    title: "Sesión Musical Práctica #1 — Vocabulario Cotidiano",
+    embedUrl: "https://www.youtube.com/embed/videoseries?list=PL8dPuuaLjXtNgK6MZucdYldNkMybYIHKR",
+    watchUrl: "https://www.youtube.com/results?search_query=english+listening+practice+with+lyrics",
+    keyWords: ["every day", "feel", "know", "time", "world"],
+    notes: "Escucha el ritmo y anota 3 expresiones repetidas en tu cuaderno."
+  },
+  {
+    title: "Sesión Musical Práctica #2 — Escucha Activa y Expresiones",
+    embedUrl: "https://www.youtube.com/embed/videoseries?list=PL CET6F7k1P7pG6J8s9x4K2l1mN5oP7qR9",
+    watchUrl: "https://www.youtube.com/results?search_query=learn+english+through+songs+subtitles",
+    keyWords: ["always", "never", "way", "heart", "stay"],
+    notes: "Identifica verbos en presente y compáralos con las 100 palabras base."
+  }
 ];
 
-// ==========================================
-// 2. NAVEGACIÓN Y ESTADO LOCAL (OFFLINE)
-// ==========================================
-document.querySelectorAll(".tab-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-    document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
-    btn.classList.add("active");
-    document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
-  });
-});
+const VIDEO_LESSONS = [
+  {
+    title: "Video / Escena Práctica #1 — Conversación Diaria (Subtítulos ES)",
+    embedUrl: "https://www.youtube.com/embed/videoseries?list=PLp8l3o6G6J9k4L2m8N7p3Q5r6S8t1U3v",
+    watchUrl: "https://www.youtube.com/results?search_query=english+conversation+practice+spanish+subtitles",
+    subtitleTip: "Fase inicial: activa los subtítulos en español (CC) para seguir la historia sin frustrarte, y anota frases cortas.",
+    phrases: ["What do you mean?", "Let me see.", "That sounds good."]
+  },
+  {
+    title: "Video / Escena Práctica #2 — Situaciones Reales (Subtítulos ES)",
+    embedUrl: "https://www.youtube.com/embed/videoseries?list=PL9f2a3b4c5d6e7f8g9h0i1j2k3l4m5n6",
+    watchUrl: "https://www.youtube.com/results?search_query=daily+english+phrases+with+spanish+subtitles",
+    subtitleTip: "Escucha el tono de voz, pausa mentalmente y anota 2 o 3 expresiones útiles en tu hoja.",
+    phrases: ["I'm on my way.", "Take your time.", "No problem at all."]
+  }
+];
 
-// Racha guardada localmente
-let streak = parseInt(localStorage.getItem("en_streak") || "0");
-document.getElementById("streak-count").textContent = streak;
+// Lista completa de las 100 palabras más comunes en inglés (sin duplicados)
+const WORDS_100 = [
+  ["the", "el / la / los / las"], ["be", "ser / estar"], ["to", "a / para"], ["of", "de"],
+  ["and", "y"], ["a", "un / una"], ["in", "en (dentro)"], ["that", "ese / esa / que"],
+  ["have", "tener / haber"], ["i", "yo"], ["it", "eso / ello"], ["for", "para / por"],
+  ["not", "no"], ["on", "sobre / en"], ["with", "con"], ["he", "él"],
+  ["as", "como / ya que"], ["you", "tú / usted / ustedes"], ["do", "hacer / auxiliar"], ["at", "en (punto/hora)"],
+  ["this", "este / esta"], ["but", "pero"], ["his", "su (de él)"], ["by", "por / junto a"],
+  ["from", "desde / de"], ["they", "ellos / ellas"], ["we", "nosotros"], ["say", "decir"],
+  ["her", "la / le / su (de ella)"], ["she", "ella"], ["or", "o"], ["an", "un / una"],
+  ["will", "futuro (will)"], ["my", "mi / mis"], ["one", "uno / una"], ["all", "todo / todos"],
+  ["would", "condicional (would)"], ["there", "ahí / hay"], ["their", "su / sus (de ellos)"], ["what", "qué / cuál"],
+  ["so", "así que / tan"], ["up", "arriba"], ["out", "fuera"], ["if", "si (condición)"],
+  ["about", "sobre / acerca de"], ["who", "quién / quienes"], ["get", "obtener / conseguir / llegar"], ["which", "cuál / que"],
+  ["go", "ir"], ["me", "me / mí"], ["when", "cuándo"], ["make", "hacer / fabricar"],
+  ["can", "poder / saber"], ["like", "gustar / como"], ["time", "tiempo / vez"], ["no", "no / ningún"],
+  ["just", "solo / justo"], ["him", "lo / le / él"], ["know", "saber / conocer"], ["take", "tomar / llevar"],
+  ["people", "personas / gente"], ["into", "hacia adentro / en"], ["year", "año"], ["your", "tu / su (de ti/ustedes)"],
+  ["good", "bueno / bien"], ["some", "algo / algunos"], ["could", "podría"], ["them", "los / las / les / ellos"],
+  ["see", "ver"], ["other", "otro / otra"], ["than", "que (comparación)"], ["then", "luego / entonces"],
+  ["now", "ahora"], ["look", "mirar / verse"], ["only", "solo / únicamente"], ["come", "venir"],
+  ["its", "su (de eso)"], ["over", "sobre / encima / terminado"], ["think", "pensar / creer"], ["also", "también"],
+  ["back", "atrás / de vuelta"], ["after", "después de"], ["use", "usar"], ["two", "dos"],
+  ["how", "cómo"], ["our", "nuestro / nuestra"], ["work", "trabajar / trabajo / funcionar"], ["first", "primero"],
+  ["well", "bien / pues"], ["way", "camino / forma / manera"], ["even", "incluso / hasta"], ["new", "nuevo"],
+  ["want", "querer"], ["because", "porque"], ["any", "cualquier / algún / nada"], ["these", "estos / estas"],
+  ["give", "dar"], ["day", "día"], ["most", "la mayoría / más"], ["us", "nos / nosotros"]
+];
 
-// ==========================================
-// 3. TEMPORIZADOR DE SESIÓN (30 / 60 MIN)
-// ==========================================
-let totalMinutes = 30;
-let currentBlock = 1;
-let secondsLeft = 10 * 60;
+function loadState() {
+  const defaults = {
+    activeMission: 0,
+    unlockedUpTo: 0,
+    completedMissions: [],
+    missionSecondsRemaining: MISSIONS[0].minutes * 60,
+    totalSessionSeconds: 0,
+    isRunning: false,
+    streakDays: 1,
+    lastActiveDay: new Date().toISOString().slice(0, 10),
+    weeklySessions: 0,
+    cycleIndex: 0,
+    wordBatchIndex: 0,
+    drillIndex: 0,
+    lastVoiceFeedback: null,
+    lastWritingFeedback: null
+  };
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    return { ...defaults, ...saved };
+  } catch {
+    return defaults;
+  }
+}
+
+let state = loadState();
 let timerInterval = null;
-let isRunning = false;
 
-const blockNames = {
-  1: "Bloque 1: Oído y Voz (Pimsleur)",
-  2: "Bloque 2: Reflejo Rápido",
-  3: "Bloque 3: Inmersión en Diálogos"
-};
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
 
-document.querySelectorAll(".dur-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    if (isRunning) return;
-    document.querySelectorAll(".dur-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    totalMinutes = parseInt(btn.dataset.minutes);
-    resetSession();
-  });
-});
+function formatMMSS(sec) {
+  const safe = Math.max(0, Math.floor(sec));
+  const m = Math.floor(safe / 60);
+  const s = safe % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
 
-function updateClockUI() {
-  const mins = Math.floor(secondsLeft / 60);
-  const secs = secondsLeft % 60;
-  document.getElementById("timer-clock").textContent =
-    `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-  document.getElementById("block-label").textContent = blockNames[currentBlock];
+function playAlertTone() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const notes = [587.33, 783.99, 987.77];
+    notes.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.08, ctx.currentTime + idx * 0.16);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.16 + 0.25);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + idx * 0.16);
+      osc.stop(ctx.currentTime + idx * 0.16 + 0.26);
+    });
+  } catch {
+    // Ignorar si el navegador bloquea audio hasta interacción
+  }
+}
 
-  const blockDuration = (totalMinutes / 3) * 60;
-  const elapsedInSession = ((currentBlock - 1) * blockDuration) + (blockDuration - secondsLeft);
-  const pct = Math.min(100, (elapsedInSession / (totalMinutes * 60)) * 100);
-  document.getElementById("session-progress").style.width = `${pct}%`;
+function speakText(text, lang = "en-US") {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = lang;
+  utter.rate = 0.95;
+  window.speechSynthesis.speak(utter);
+}
 
-  [1, 2, 3].forEach(n => {
-    document.getElementById(`step-${n}`).classList.toggle("active-step", n === currentBlock);
-  });
+function normalizeTokens(text) {
+  return (text || "")
+    .toLowerCase()
+    .replace(/[^a-z'\s]/g, " ")
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+function evaluateWritingAttempt(rawText, batchWords) {
+  const targetList = batchWords.map((w) => w[0].toLowerCase());
+  const targetSet = new Set(targetList);
+  const tokens = normalizeTokens(rawText);
+
+  const matched = [];
+  const seen = new Set();
+  for (const tok of tokens) {
+    if (targetSet.has(tok) && !seen.has(tok)) {
+      seen.add(tok);
+      matched.push(tok);
+    }
+  }
+  const missing = targetList.filter((w) => !seen.has(w));
+  const extra = tokens.filter((tok) => !targetSet.has(tok));
+  const score = Math.round((matched.length / Math.max(1, targetList.length)) * 100);
+
+  return { score, matched, missing, extra };
+}
+
+function evaluatePronunciationAttempt(spokenText, targetPhrase) {
+  const targetTokens = normalizeTokens(targetPhrase);
+  const spokenSet = new Set(normalizeTokens(spokenText));
+  const hits = targetTokens.filter((t) => spokenSet.has(t));
+  const misses = targetTokens.filter((t) => !spokenSet.has(t));
+  const accuracy = Math.round((hits.length / Math.max(1, targetTokens.length)) * 100);
+  return { spokenText, accuracy, hits, misses };
+}
+
+function handleMissionTimeFinished() {
+  state.isRunning = false;
+  clearInterval(timerInterval);
+  timerInterval = null;
+
+  const currentIdx = state.activeMission;
+  if (!state.completedMissions.includes(currentIdx)) {
+    state.completedMissions.push(currentIdx);
+  }
+
+  playAlertTone();
+
+  const banner = document.getElementById("missionAlertBanner");
+  const alertText = document.getElementById("missionAlertText");
+
+  if (currentIdx < MISSIONS.length - 1) {
+    const nextIdx = currentIdx + 1;
+    state.unlockedUpTo = Math.max(state.unlockedUpTo, nextIdx);
+    state.activeMission = nextIdx;
+    state.missionSecondsRemaining = MISSIONS[nextIdx].minutes * 60;
+    alertText.textContent = `¡Tiempo cumplido en ${MISSIONS[currentIdx].shortTitle}! Se desbloqueó: ${MISSIONS[nextIdx].title}.`;
+  } else {
+    state.weeklySessions += 1;
+    alertText.textContent = "¡Completaste las 4 misiones de tu hora! Se sumó +1 a tu meta semanal.";
+  }
+
+  banner.classList.remove("hidden");
+  saveState();
+  renderAll();
+}
+
+function startTimer() {
+  if (state.isRunning) return;
+  state.isRunning = true;
+  saveState();
+  updateHudButtons();
+
+  timerInterval = setInterval(() => {
+    if (!state.isRunning) return;
+    state.totalSessionSeconds = Math.min(3600, state.totalSessionSeconds + 1);
+    state.missionSecondsRemaining -= 1;
+
+    if (state.missionSecondsRemaining <= 0) {
+      state.missionSecondsRemaining = 0;
+      handleMissionTimeFinished();
+      return;
+    }
+
+    if (state.totalSessionSeconds % 5 === 0) {
+      saveState();
+    }
+    updateHudClocks();
+  }, 1000);
+}
+
+function pauseTimer() {
+  state.isRunning = false;
+  clearInterval(timerInterval);
+  timerInterval = null;
+  saveState();
+  updateHudButtons();
 }
 
 function resetSession() {
-  clearInterval(timerInterval);
-  isRunning = false;
-  currentBlock = 1;
-  secondsLeft = (totalMinutes / 3) * 60;
-  document.getElementById("btn-start-session").textContent = "▶ Iniciar Sesión";
-  updateClockUI();
+  pauseTimer();
+  state.activeMission = 0;
+  state.missionSecondsRemaining = MISSIONS[0].minutes * 60;
+  state.totalSessionSeconds = 0;
+  document.getElementById("missionAlertBanner").classList.add("hidden");
+  saveState();
+  renderAll();
 }
 
-document.getElementById("btn-start-session").addEventListener("click", () => {
-  if (isRunning) {
-    clearInterval(timerInterval);
-    isRunning = false;
-    document.getElementById("btn-start-session").textContent = "▶ Reanudar Sesión";
-  } else {
-    isRunning = true;
-    document.getElementById("btn-start-session").textContent = "⏸ Pausar";
-    timerInterval = setInterval(() => {
-      secondsLeft--;
-      if (secondsLeft <= 0) {
-        if (currentBlock < 3) {
-          currentBlock++;
-          secondsLeft = (totalMinutes / 3) * 60;
-        } else {
-          clearInterval(timerInterval);
-          isRunning = false;
-          streak++;
-          localStorage.setItem("en_streak", streak);
-          document.getElementById("streak-count").textContent = streak;
-          alert("¡Felicidades! Completaste tu sesión diaria. Racha actualizada.");
-          resetSession();
-          return;
+function updateHudButtons() {
+  const btn = document.getElementById("btnStartPause");
+  btn.textContent = state.isRunning ? "⏸ Pausar" : "▶ Iniciar";
+}
+
+function updateHudClocks() {
+  const missionObj = MISSIONS[state.activeMission];
+  const totalMissionSec = missionObj.minutes * 60;
+  const elapsedInMission = Math.max(0, totalMissionSec - state.missionSecondsRemaining);
+  const pct = Math.min(100, Math.round((elapsedInMission / Math.max(1, totalMissionSec)) * 100));
+
+  document.getElementById("hudMissionName").textContent = missionObj.title;
+  document.getElementById("missionCountdown").textContent = formatMMSS(state.missionSecondsRemaining);
+  document.getElementById("sessionElapsed").textContent = `${formatMMSS(state.totalSessionSeconds)} / 60:00`;
+  document.getElementById("missionProgressBar").style.width = `${pct}%`;
+  document.getElementById("hudStreak").textContent = `🔥 Racha: ${state.streakDays} día(s)`;
+  document.getElementById("hudWeekly").textContent = `📅 Semanal: ${state.weeklySessions}/4`;
+}
+
+function renderTabs() {
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    const idx = Number(btn.dataset.mission);
+    btn.classList.toggle("active", idx === state.activeMission);
+    btn.classList.toggle("unlocked-badge", state.completedMissions.includes(idx));
+  });
+}
+
+function renderMissionPanel() {
+  const panel = document.getElementById("missionPanel");
+  const idx = state.activeMission;
+  const m = MISSIONS[idx];
+
+  if (idx === 0) {
+    const drill = PIMSLEUR_DRILLS[state.drillIndex % PIMSLEUR_DRILLS.length];
+    const voiceFb = state.lastVoiceFeedback;
+
+    panel.innerHTML = `
+      <h2>${m.title}</h2>
+      <p class="muted">Escucha la indicación, responde en voz alta y evalúa tu pronunciación antes de avanzar.</p>
+      <div class="paper-tip">
+        <strong>Dinámica tipo Pimsleur:</strong> Primero intenta responder en voz alta antes de escuchar el modelo en inglés.
+      </div>
+      <p><strong>Indicador:</strong> ${drill.promptEs}</p>
+      <p><strong>Frase objetivo:</strong> <span class="highlight-text">${drill.targetEn}</span> (${drill.meaningEs})</p>
+      <div class="hud-controls">
+        <button class="btn btn-primary" id="btnSpeakTarget">🔊 Escuchar en inglés</button>
+        <button class="btn" id="btnMicCheck">🎤 Evaluar mi voz</button>
+        <button class="btn btn-ghost" id="btnNextDrill">Siguiente frase ⏭</button>
+      </div>
+      <div class="feedback-box" id="voiceFeedbackBox">
+        ${
+          voiceFb
+            ? `<p><strong>Escuchado:</strong> "${voiceFb.spokenText}" — <span class="${voiceFb.accuracy >= 75 ? "tag-ok" : "tag-warn"}">Precisión: ${voiceFb.accuracy}%</span></p>
+               <p><span class="tag-ok">Bien dichas:</span> ${voiceFb.hits.join(", ") || "Ninguna aún"}</p>
+               <p><span class="tag-bad">Por mejorar:</span> ${voiceFb.misses.join(", ") || "¡Excelente, todas claras!"}</p>`
+            : `<p class="muted">Pulsa <strong>Evaluar mi voz</strong> y di la frase en inglés para recibir retroalimentación.</p>`
         }
-      }
-      updateClockUI();
-    }, 1000);
-  }
-});
-
-document.getElementById("btn-next-block").addEventListener("click", () => {
-  if (currentBlock < 3) {
-    currentBlock++;
-    secondsLeft = (totalMinutes / 3) * 60;
-    updateClockUI();
-  } else {
-    streak++;
-    localStorage.setItem("en_streak", streak);
-    document.getElementById("streak-count").textContent = streak;
-    alert("¡Sesión completada! Sumaste 1 día a tu racha.");
-    resetSession();
-  }
-});
-
-updateClockUI();
-
-// ==========================================
-// 4. MOTOR DE VOZ OFFLINE (WEB SPEECH API)
-// ==========================================
-let autoPlaying = false;
-let currentLessonIdx = 0;
-let currentItemIdx = 0;
-
-function speak(text, lang = "en-US", rate = 1.0) {
-  return new Promise(resolve => {
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = lang;
-    utter.rate = rate;
-    utter.onend = () => resolve();
-    utter.onerror = () => resolve();
-    window.speechSynthesis.speak(utter);
-  });
-}
-
-function wait(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms));
-}
-
-// Cargar selector de lecciones
-const lessonSelect = document.getElementById("lesson-select");
-LESSONS.forEach((l, idx) => {
-  const opt = document.createElement("option");
-  opt.value = idx;
-  opt.textContent = l.title;
-  lessonSelect.appendChild(opt);
-});
-
-lessonSelect.addEventListener("change", (e) => {
-  currentLessonIdx = parseInt(e.target.value);
-  currentItemIdx = 0;
-  document.getElementById("lesson-selector-label").textContent = LESSONS[currentLessonIdx].title;
-});
-
-async function runPimsleurCycle() {
-  const items = LESSONS[currentLessonIdx].items;
-  while (autoPlaying && currentItemIdx < items.length) {
-    const item = items[currentItemIdx];
-    const statusEl = document.getElementById("trainer-status");
-    const esEl = document.getElementById("prompt-es");
-    const enEl = document.getElementById("prompt-en");
-    const phEl = document.getElementById("prompt-phonetic");
-
-    enEl.classList.add("blurred");
-    esEl.textContent = item.es;
-    enEl.textContent = item.en;
-    phEl.textContent = item.ph;
-
-    statusEl.textContent = "1. Escucha la situación...";
-    await speak(item.es, "es-MX", 1.0);
-    if (!autoPlaying) break;
-
-    statusEl.textContent = "2. ¡TU TURNO! Dilo en voz alta (4s)...";
-    await wait(4000);
-    if (!autoPlaying) break;
-
-    enEl.classList.remove("blurred");
-    statusEl.textContent = "3. Escucha despacio...";
-    await speak(item.en, "en-US", 0.72);
-    if (!autoPlaying) break;
-
-    await wait(800);
-    statusEl.textContent = "4. Velocidad natural (Repite tú)...";
-    await speak(item.en, "en-US", 1.0);
-    await wait(2200);
-
-    currentItemIdx++;
-  }
-  if (autoPlaying) {
-    document.getElementById("trainer-status").textContent = "¡Lección terminada!";
-    autoPlaying = false;
-  }
-}
-
-document.getElementById("btn-auto-pimsleur").addEventListener("click", () => {
-  if (autoPlaying) return;
-  if (currentItemIdx >= LESSONS[currentLessonIdx].items.length) currentItemIdx = 0;
-  autoPlaying = true;
-  runPimsleurCycle();
-});
-
-document.getElementById("btn-stop-audio").addEventListener("click", () => {
-  autoPlaying = false;
-  window.speechSynthesis.cancel();
-  document.getElementById("trainer-status").textContent = "Pausado";
-});
-
-document.getElementById("btn-repeat-one").addEventListener("click", async () => {
-  autoPlaying = false;
-  const item = LESSONS[currentLessonIdx].items[currentItemIdx] || LESSONS[currentLessonIdx].items[0];
-  document.getElementById("prompt-en").classList.remove("blurred");
-  await speak(item.en, "en-US", 0.8);
-});
-
-document.getElementById("btn-toggle-blur").addEventListener("click", () => {
-  document.getElementById("prompt-en").classList.toggle("blurred");
-});
-
-// ==========================================
-// 5. DIÁLOGOS REALES (INMERSIÓN)
-// ==========================================
-let dialogueSpeed = 1.0;
-const dialogueSelect = document.getElementById("dialogue-select");
-
-DIALOGUES.forEach((d, idx) => {
-  const opt = document.createElement("option");
-  opt.value = idx;
-  opt.textContent = d.title;
-  dialogueSelect.appendChild(opt);
-});
-
-function renderDialogue(idx) {
-  const container = document.getElementById("dialogue-lines");
-  container.innerHTML = "";
-  DIALOGUES[idx].lines.forEach(line => {
-    const div = document.createElement("div");
-    div.className = "dialogue-line";
-    div.innerHTML = `
-      <div class="speaker">${line.speaker} (Toca para oír)</div>
-      <div class="en">${line.en}</div>
-      <div class="es">${line.es}</div>
+      </div>
     `;
-    div.addEventListener("click", () => speak(line.en, "en-US", dialogueSpeed));
-    container.appendChild(div);
-  });
-}
 
-dialogueSelect.addEventListener("change", (e) => renderDialogue(parseInt(e.target.value)));
-renderDialogue(0);
-
-document.getElementById("btn-play-dialogue").addEventListener("click", async () => {
-  const lines = DIALOGUES[parseInt(dialogueSelect.value)].lines;
-  for (const line of lines) {
-    await speak(line.en, "en-US", dialogueSpeed);
-    await wait(600);
+    document.getElementById("btnSpeakTarget").onclick = () => speakText(drill.targetEn, "en-US");
+    document.getElementById("btnNextDrill").onclick = () => {
+      state.drillIndex = (state.drillIndex + 1) % PIMSLEUR_DRILLS.length;
+      state.lastVoiceFeedback = null;
+      saveState();
+      renderMissionPanel();
+    };
+    document.getElementById("btnMicCheck").onclick = () => {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        state.lastVoiceFeedback = {
+          spokenText: "(Reconocimiento no disponible en este navegador)",
+          accuracy: 0,
+          hits: [],
+          misses: normalizeTokens(drill.targetEn)
+        };
+        saveState();
+        renderMissionPanel();
+        return;
+      }
+      const rec = new SpeechRec();
+      rec.lang = "en-US";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      rec.onresult = (ev) => {
+        const transcript = ev.results?.[0]?.[0]?.transcript || "";
+        state.lastVoiceFeedback = evaluatePronunciationAttempt(transcript, drill.targetEn);
+        saveState();
+        renderMissionPanel();
+      };
+      rec.onerror = () => {
+        state.lastVoiceFeedback = {
+          spokenText: "No se detectó audio claro o faltó permiso de micrófono",
+          accuracy: 0,
+          hits: [],
+          misses: normalizeTokens(drill.targetEn)
+        };
+        saveState();
+        renderMissionPanel();
+      };
+      rec.start();
+    };
+    return;
   }
-});
 
-document.getElementById("btn-speed-dialogue").addEventListener("click", (e) => {
-  dialogueSpeed = dialogueSpeed === 1.0 ? 0.75 : 1.0;
-  e.target.textContent = `Velocidad: ${dialogueSpeed.toFixed(2).replace(".00", ".0")}x`;
-});
+  if (idx === 1) {
+    const track = MUSIC_TRACKS[state.cycleIndex % MUSIC_TRACKS.length];
+    panel.innerHTML = `
+      <h2>${m.title}</h2>
+      <p class="muted">Reproductor integrado para escuchar canciones/prácticas en inglés y detectar vocabulario.</p>
+      <div class="paper-tip">
+        <strong>Sugerencia con lápiz y papel:</strong> Toma hoja y lápiz y anota 3 expresiones o palabras que reconozcas mientras suena la música.
+      </div>
+      <p><strong>${track.title}</strong> — <span class="muted">${track.notes}</span></p>
+      <div class="media-frame-wrap">
+        <iframe src="${track.embedUrl}" allow="autoplay; encrypted-media" allowfullscreen title="Reproductor de música"></iframe>
+      </div>
+      <p><strong>Palabras clave de esta tanda:</strong> ${track.keyWords.map((w) => `<span class="pill">${w}</span>`).join(" ")}</p>
+      <a class="btn btn-sm btn-ghost" href="${track.watchUrl}" target="_blank" rel="noopener noreferrer">Abrir búsqueda alternativa si el reproductor lo bloquea ↗</a>
+    `;
+    return;
+  }
 
-document.getElementById("btn-hide-en").addEventListener("click", () => {
-  document.querySelectorAll(".dialogue-line .en").forEach(el => el.classList.toggle("hidden-text"));
-});
+  if (idx === 2) {
+    const lesson = VIDEO_LESSONS[state.cycleIndex % VIDEO_LESSONS.length];
+    panel.innerHTML = `
+      <h2>${m.title}</h2>
+      <p class="muted">Reproductor integrado de video/escena para entrenar el oído en contexto.</p>
+      <div class="paper-tip">
+        <strong>Lápiz y papel:</strong> ${lesson.subtitleTip}
+      </div>
+      <p><strong>${lesson.title}</strong></p>
+      <div class="media-frame-wrap">
+        <iframe src="${lesson.embedUrl}" allow="autoplay; encrypted-media" allowfullscreen title="Reproductor de video"></iframe>
+      </div>
+      <p><strong>Expresiones para cazar al oído:</strong> ${lesson.phrases.map((p) => `<span class="pill">${p}</span>`).join(" ")}</p>
+      <a class="btn btn-sm btn-ghost" href="${lesson.watchUrl}" target="_blank" rel="noopener noreferrer">Abrir alternativa en nueva pestaña ↗</a>
+    `;
+    return;
+  }
 
-document.getElementById("btn-hide-es").addEventListener("click", () => {
-  document.querySelectorAll(".dialogue-line .es").forEach(el => el.classList.toggle("hidden-text"));
-});
+  // Misión 4: Lista de las 100 palabras + sugerencia de papel + editor con análisis solo al pulsar botón
+  const batchSize = 10;
+  const totalBatches = Math.ceil(WORDS_100.length / batchSize);
+  const currentBatch = state.wordBatchIndex % totalBatches;
+  const startIdx = currentBatch * batchSize;
+  const batchWords = WORDS_100.slice(startIdx, startIdx + batchSize);
+  const fb = state.lastWritingFeedback;
 
-// ==========================================
-// 6. RUTA DE 6 MESES (CHECKLIST GUARDADO)
-// ==========================================
-const roadmapContainer = document.getElementById("roadmap-list");
-const savedChecks = JSON.parse(localStorage.getItem("en_roadmap") || "{}");
+  panel.innerHTML = `
+    <h2>${m.title}</h2>
+    <p class="muted">
+      Tanda ${currentBatch + 1} de ${totalBatches} (palabras ${startIdx + 1} a ${startIdx + batchWords.length} de las 100 más comunes).
+    </p>
+    <div class="paper-tip">
+      <strong>Paso 1 (Lápiz y papel):</strong> Te sugiero tomar <strong>lápiz y papel</strong>, leer en voz alta estas palabras y practicar escribiéndolas en tu hoja antes de pasar al editor.
+    </div>
+    <div class="word-grid">
+      ${batchWords
+        .map(
+          ([en, es]) => `
+        <div class="word-chip">
+          <strong>${en}</strong>
+          <span>${es}</span>
+        </div>`
+        )
+        .join("")}
+    </div>
+    <div class="hud-controls">
+      <button class="btn btn-sm btn-ghost" id="btnPrevBatch">← Tanda anterior</button>
+      <button class="btn btn-sm btn-ghost" id="btnNextBatch">Siguiente tanda →</button>
+    </div>
 
-ROADMAP.forEach(item => {
-  const label = document.createElement("label");
-  label.className = "roadmap-item";
-  label.innerHTML = `
-    <input type="checkbox" ${savedChecks[item.id] ? "checked" : ""} />
-    <span>${item.text}</span>
+    <div style="margin-top: 14px;">
+      <label for="memoryEditor"><strong>Paso 2 (Editor de memoria):</strong> Escribe aquí las palabras o frases que memorizaste. No se evalúa mientras escribes; se analiza únicamente cuando pulses <em>Analizar</em>.</label>
+      <textarea id="memoryEditor" class="editor-box" placeholder="Escribe aquí lo que recuerdas de esta tanda..."></textarea>
+      <div class="hud-controls" style="margin-top: 8px;">
+        <button class="btn btn-accent" id="btnAnalyzeWriting">Analizar mi escritura</button>
+        <button class="btn btn-ghost" id="btnClearEditor">Limpiar</button>
+      </div>
+    </div>
+
+    <div class="feedback-box" id="writingFeedbackBox">
+      ${
+        fb
+          ? `<p><strong>Resultado del análisis:</strong> <span class="${fb.score >= 70 ? "tag-ok" : "tag-warn"}">${fb.score}% de coincidencia con esta tanda</span></p>
+             <p><span class="tag-ok">Bien escritas:</span> ${fb.matched.join(", ") || "Ninguna aún"}</p>
+             <p><span class="tag-bad">Te faltaron de esta tanda:</span> ${fb.missing.join(", ") || "¡Completaste toda la tanda!"}</p>
+             <p><span class="tag-warn">Otras palabras escritas:</span> ${fb.extra.join(", ") || "Ninguna extra"}</p>`
+          : `<p class="muted">Termina de escribir lo que memorizaste y pulsa <strong>Analizar mi escritura</strong> para ver qué está bien y qué debes corregir.</p>`
+      }
+    </div>
   `;
-  const checkbox = label.querySelector("input");
-  checkbox.addEventListener("change", () => {
-    savedChecks[item.id] = checkbox.checked;
-    localStorage.setItem("en_roadmap", JSON.stringify(savedChecks));
-  });
-  roadmapContainer.appendChild(label);
-});
 
-// ==========================================
-// 7. REGISTRO OFFLINE (SERVICE WORKER)
-// ==========================================
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js").catch(() => {});
+  document.getElementById("btnPrevBatch").onclick = () => {
+    state.wordBatchIndex = (currentBatch - 1 + totalBatches) % totalBatches;
+    state.lastWritingFeedback = null;
+    saveState();
+    renderMissionPanel();
+  };
+
+  document.getElementById("btnNextBatch").onclick = () => {
+    state.wordBatchIndex = (currentBatch + 1) % totalBatches;
+    state.lastWritingFeedback = null;
+    saveState();
+    renderMissionPanel();
+  };
+
+  document.getElementById("btnClearEditor").onclick = () => {
+    document.getElementById("memoryEditor").value = "";
+    state.lastWritingFeedback = null;
+    saveState();
+    renderMissionPanel();
+  };
+
+  document.getElementById("btnAnalyzeWriting").onclick = () => {
+    const textVal = document.getElementById("memoryEditor").value;
+    state.lastWritingFeedback = evaluateWritingAttempt(textVal, batchWords);
+    saveState();
+    renderMissionPanel();
+  };
 }
+
+function renderWeeklyAndCycle() {
+  const weekNum = (state.cycleIndex % 4) + 1;
+  document.getElementById("cycleLabel").textContent = `Ciclo actual: Semana ${weekNum}`;
+
+  const weeklyGoals = [
+    { label: "Completar 4 sesiones de 1 hora esta semana", done: state.weeklySessions >= 4 },
+    { label: "Practicar pronunciación en Misión 1", done: Boolean(state.lastVoiceFeedback) },
+    { label: "Analizar al menos una tanda de 100 palabras", done: Boolean(state.lastWritingFeedback) }
+  ];
+
+  const listEl = document.getElementById("weeklyMissionsList");
+  listEl.innerHTML = weeklyGoals
+    .map(
+      (g) => `
+    <li class="weekly-item">
+      <span>${g.label}</span>
+      <strong>${g.done ? "✅ Listo" : "⏳ En curso"}</strong>
+    </li>`
+    )
+    .join("");
+
+  const startWord = (state.wordBatchIndex % 10) * 10 + 1;
+  document.getElementById("todayFocusText").textContent =
+    `Semana ${weekNum} • Oído y Voz (20m) → Música (15m) → Video ES (15m) → 100 Palabras #${startWord}–#${startWord + 9} con papel y editor (10m).`;
+}
+
+function renderAll() {
+  updateHudClocks();
+  updateHudButtons();
+  renderTabs();
+  renderMissionPanel();
+  renderWeeklyAndCycle();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("btnStartPause").onclick = () => {
+    if (state.isRunning) pauseTimer();
+    else startTimer();
+  };
+
+  document.getElementById("btnResetSession").onclick = resetSession;
+
+  document.getElementById("btnTestAlert").onclick = () => {
+    playAlertTone();
+    const banner = document.getElementById("missionAlertBanner");
+    document.getElementById("missionAlertText").textContent =
+      "Prueba de alerta: así te avisará cuando termine el tiempo de una misión.";
+    banner.classList.remove("hidden");
+  };
+
+  document.getElementById("btnAcknowledgeAlert").onclick = () => {
+    document.getElementById("missionAlertBanner").classList.add("hidden");
+  };
+
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.onclick = () => {
+      const targetIdx = Number(btn.dataset.mission);
+      state.activeMission = targetIdx;
+      state.missionSecondsRemaining = MISSIONS[targetIdx].minutes * 60;
+      saveState();
+      renderAll();
+    };
+  });
+
+  document.getElementById("btnNextCycle").onclick = () => {
+    state.cycleIndex += 1;
+    state.wordBatchIndex += 1;
+    state.lastVoiceFeedback = null;
+    state.lastWritingFeedback = null;
+    saveState();
+    renderAll();
+  };
+
+  renderAll();
+});
