@@ -1,0 +1,10 @@
+{
+  "name": "Inglés sin Frustración",
+  "short_name": "Inglés Offline",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "description": "Entrenamiento de inglés offline por bloques de 30 o 60 minutos."
+}
