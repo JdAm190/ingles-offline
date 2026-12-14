@@ -4,37 +4,38 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b1220" />
-  <title>Misiones de Inglés — Plan 6 Meses</title>
+  <title>Misiones de Inglés — Entrenador 6 Meses</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Cronómetro fijo siempre visible sin importar la pestaña -->
+  <!-- HUD Superior Fijo -->
   <header class="sticky-hud" id="stickyHud">
     <div class="hud-top">
       <div class="hud-brand">
-        <span class="badge-online">PLAN 6 MESES • MISIONES</span>
-        <strong id="hudMissionName">Misión 1: Oído y Voz</strong>
+        <span class="badge-online" id="hudPhaseBadge">FASE 1 • INMERSIÓN</span>
+        <strong id="hudMissionName">Misión 1: Oído y Voz (Pimsleur)</strong>
       </div>
       <div class="hud-stats">
         <span class="pill" id="hudMonthBadge">🗓️ Mes 1 de 6</span>
+        <span class="pill" id="hudDayBadge">📆 Día 1 / 30</span>
         <span class="pill" id="hudStreak">🔥 Racha: 1 día(s)</span>
-        <span class="pill" id="hudWeekly">📅 Semanal: 0/4</span>
+        <span class="pill" id="hudPoints">⭐ 0 XP</span>
       </div>
     </div>
 
     <div class="hud-clocks">
       <div class="clock-box">
-        <span class="clock-label">Misión actual</span>
+        <span class="clock-label">Misión actual (auto-avance)</span>
         <strong class="clock-value" id="missionCountdown">20:00</strong>
       </div>
       <div class="clock-box">
-        <span class="clock-label">Sesión (60 min)</span>
+        <span class="clock-label">Sesión Diaria (60 min)</span>
         <strong class="clock-value" id="sessionElapsed">00:00 / 60:00</strong>
       </div>
       <div class="hud-controls">
-        <button id="btnStartPause" class="btn btn-primary">▶ Iniciar</button>
+        <button id="btnStartPause" class="btn btn-primary">▶ Iniciar Hora</button>
+        <button id="btnNextDay" class="btn btn-accent">Siguiente Día ⏭</button>
         <button id="btnResetSession" class="btn btn-ghost">↺ Reiniciar</button>
-        <button id="btnTestAlert" class="btn btn-ghost" title="Probar alerta de cambio">🔔</button>
       </div>
     </div>
 
@@ -43,67 +44,39 @@
     </div>
 
     <div class="alert-banner hidden" id="missionAlertBanner" role="alert">
-      <span id="missionAlertText">¡Tiempo cumplido! Siguiente misión desbloqueada.</span>
-      <button id="btnAcknowledgeAlert" class="btn btn-sm btn-accent">Continuar</button>
+      <span id="missionAlertText">¡Misión completada! Avanzando automáticamente...</span>
+      <button id="btnAcknowledgeAlert" class="btn btn-sm btn-accent">Entendido</button>
     </div>
   </header>
 
   <main class="container">
-    <!-- Selector de Misiones / Pestañas -->
+    <!-- Pestañas de las 4 Misiones de la Hora -->
     <nav class="mission-tabs" aria-label="Misiones de la hora">
       <button class="tab-btn active" data-mission="0">1. Oído y Voz (20m)</button>
-      <button class="tab-btn" data-mission="1" id="tabBtn1">2. Música (15m)</button>
-      <button class="tab-btn" data-mission="2" id="tabBtn2">3. Video/Serie (15m)</button>
-      <button class="tab-btn" data-mission="3" id="tabBtn3">4. Palabras y Editor (10m)</button>
+      <button class="tab-btn" data-mission="1">2. Música y Letra (15m)</button>
+      <button class="tab-btn" data-mission="2">3. Video/Serie (15m)</button>
+      <button class="tab-btn" data-mission="3">4. Vocabulario y Editor (10m)</button>
     </nav>
 
-    <!-- Panel de Misión Activa -->
+    <!-- Área Dinámica de la Misión Activa -->
     <section class="card mission-panel" id="missionPanel"></section>
 
-    <!-- Hoja de Ruta de 6 Meses y Progreso -->
+    <!-- Hoja de Ruta de 6 Meses -->
     <section class="card" id="sixMonthRoadmapCard">
       <div class="cycle-row">
         <div>
-          <h2>Ruta Completa de 6 Meses (Objetivo del Video)</h2>
+          <h2>Ruta de 6 Meses (Método Migue)</h2>
           <p class="muted" id="monthPhaseSubtitle"></p>
         </div>
         <div class="hud-controls">
           <button id="btnPrevMonth" class="btn btn-sm btn-ghost">← Mes anterior</button>
-          <button id="btnNextMonth" class="btn btn-sm btn-accent">Avanzar al siguiente mes →</button>
+          <button id="btnNextMonth" class="btn btn-sm btn-accent">Siguiente mes →</button>
         </div>
       </div>
-
-      <div class="mission-progress-track" style="margin: 10px 0 12px; border-radius: 999px;">
+      <div class="mission-progress-track" style="margin: 12px 0;">
         <div class="mission-progress-fill" id="sixMonthProgressBar"></div>
       </div>
-
       <div class="checklist-box" id="monthDetailBox"></div>
-    </section>
-
-    <!-- Panel de Misiones Semanales y Ciclo de Rotación -->
-    <section class="card secondary-grid">
-      <div>
-        <h2>Misiones Semanales y Ciclo</h2>
-        <p class="muted">
-          Se intercala un núcleo de repaso con rotación de ciclo para mantener la constancia sin agotarte.
-        </p>
-        <div class="cycle-row">
-          <span class="pill" id="cycleLabel">Ciclo actual: Semana 1</span>
-          <button id="btnNextCycle" class="btn btn-sm btn-ghost">Rotar siguiente ciclo ↻</button>
-        </div>
-        <ul class="weekly-list" id="weeklyMissionsList"></ul>
-      </div>
-
-      <div>
-        <h2>Enfoque de Hoy según tu Mes</h2>
-        <p class="muted">
-          La app adapta la exigencia de subtítulos, método y meta de palabras según el mes en el que estés.
-        </p>
-        <div class="checklist-box">
-          <p><strong>Hoy te toca:</strong></p>
-          <p id="todayFocusText" class="highlight-text"></p>
-        </div>
-      </div>
     </section>
   </main>
 
