@@ -1,699 +1,655 @@
-const STORAGE_KEY = "ingles_misiones_6meses_v1";
-
-const MISSIONS = [
-  {
-    id: 0,
-    minutes: 20,
-    shortTitle: "Oído y Voz",
-    title: "Misión 1: Oído y Voz (Pimsleur + Pronunciación)"
-  },
-  {
-    id: 1,
-    minutes: 15,
-    shortTitle: "Música",
-    title: "Misión 2: Música en Inglés con Letra y Vocabulario"
-  },
-  {
-    id: 2,
-    minutes: 15,
-    shortTitle: "Video / Serie",
-    title: "Misión 3: Video / Serie (Apoyo Subtítulos ES)"
-  },
-  {
-    id: 3,
-    minutes: 10,
-    shortTitle: "100 Palabras",
-    title: "Misión 4: 100 Palabras + Lápiz y Papel + Editor"
-  }
-];
-
+// ==========================================
+// 1. BANCO DE DATOS DEL PLAN DE 6 MESES
+// ==========================================
 const SIX_MONTH_PLAN = [
   {
     month: 1,
-    phase: "Fase 1 • Base",
-    vocab: "100 palabras (tandas 1–10)",
-    subtitles: "Subtítulos ES",
-    focus: "Pimsleur + Música + Video ES + Papel y Editor."
+    phase: "FASE 1 • Cimientos y Oído",
+    subtitle: "Objetivo Mes 1: Dominar las primeras 100 palabras + Pimsleur básico + Videos con subtítulos en ESPAÑOL.",
+    subtitleRule: "Subtítulos obligatorios: ESPAÑOL (para asociar significado sin frustración).",
+    vocabGoal: "100 palabras más comunes (4 palabras nuevas por día + repaso).",
+    methodNote: "Repite en voz alta en Misión 1 sin miedo a equivocarte; el micrófono evaluará tu pronunciación."
   },
   {
     month: 2,
-    phase: "Fase 1 • Fijación",
-    vocab: "Dominio 100 palabras + frases",
-    subtitles: "Subtítulos ES + notas",
-    focus: "Consolidar oído, repetir en voz alta y cazar expresiones."
+    phase: "FASE 1 • Consolidación Auditiva",
+    subtitle: "Objetivo Mes 2: Completar 250 palabras + Nivel 2 Pimsleur + Videos con subtítulos en ESPAÑOL.",
+    subtitleRule: "Subtítulos: ESPAÑOL, pero intenta mirar menos el texto y escuchar más.",
+    vocabGoal: "250 palabras acumuladas + conectores frecuentes.",
+    methodNote: "Canta en voz alta durante la Misión 2 leyendo la letra en inglés."
   },
   {
     month: 3,
-    phase: "Fase 2 • Expansión",
-    vocab: "Escalar a 500 palabras",
-    subtitles: "Transición a EN",
-    focus: "Pimsleur + ritmo estilo Assimil + subtítulos en inglés."
+    phase: "FASE 2 • Transición Assimil",
+    subtitle: "Objetivo Mes 3: Subir a 500 palabras + Subtítulos en INGLÉS + Estilo Assimil.",
+    subtitleRule: "Subtítulos obligatorios: INGLÉS (prohibido el español en videos).",
+    vocabGoal: "500 palabras más comunes + repaso espaciado.",
+    methodNote: "En Misión 1 y 4 practicamos estructuras completas tipo Assimil."
   },
   {
     month: 4,
-    phase: "Fase 2 • Soltura",
-    vocab: "500 palabras + repaso",
-    subtitles: "Subtítulos EN",
-    focus: "Mayor comprensión auditiva y repetición constante."
+    phase: "FASE 2 • Retención Espaciada",
+    subtitle: "Objetivo Mes 4: Consolidar 750 palabras + Repaso inverso (Lección actual + Lección 1).",
+    subtitleRule: "Subtítulos: INGLÉS + Anotar expresiones repetidas en el editor.",
+    vocabGoal: "750 palabras + verbos irregulares esenciales.",
+    methodNote: "Aplica la regla del video: combina lección nueva con repaso desde la lección 1."
   },
   {
     month: 5,
-    phase: "Fase 3 • Naturalidad",
-    vocab: "Escalar a 1.000+ palabras",
-    subtitles: "Reto sin apoyo ES",
-    focus: "Estilo Glossika (frases y traducción) + escucha activa."
+    phase: "FASE 3 • Oído Puro y Dictado Glossika",
+    subtitle: "Objetivo Mes 5: Llegar a 1,000 palabras + Videos SIN SUBTÍTULOS + Dictado.",
+    subtitleRule: "Subtítulos: DESACTIVADOS (entrenamiento de oído puro).",
+    vocabGoal: "1,000 palabras más comunes.",
+    methodNote: "En Misión 4 escribe exactamente lo que escuchas (método Glossika)."
   },
   {
     month: 6,
-    phase: "Meta 6M • Conversación",
-    vocab: "1.000+ palabras activas",
-    subtitles: "Sin subtítulos / oral",
-    focus: "Entender y hacerte entender en conversaciones cotidianas."
+    phase: "FASE 4 • Fluidez y Producción Real",
+    subtitle: "Objetivo Mes 6: Producción oral y escrita libre + Medios reales sin subtítulos.",
+    subtitleRule: "Inmersión 100% en inglés (noticias, podcasts y conversación).",
+    vocabGoal: "+1,200 palabras activas y redacción fluida.",
+    methodNote: "Usa el editor de la Misión 4 para redactar párrafos propios y recibir corrección."
   }
 ];
 
+// ==========================================
+// 2. CONTENIDO DIARIO ROTATIVO (DÍA A DÍA)
+// ==========================================
+// Banco de las primeras palabras más comunes del inglés organizadas por día (4 por día = 100 en 25 días + 5 días de examen)
+const DAILY_VOCAB_BANK = [
+  // Día 1
+  [
+    { en: "the", es: "el / la / los / las", ex: "The book is on the table." },
+    { en: "be", es: "ser / estar", ex: "I want to be fluent." },
+    { en: "to", es: "a / hacia / para", ex: "I go to work every day." },
+    { en: "of", es: "de", ex: "A cup of coffee, please." }
+  ],
+  // Día 2
+  [
+    { en: "and", es: "y", ex: "You and I are learning." },
+    { en: "in", es: "en / dentro de", ex: "I live in Colombia." },
+    { en: "that", es: "ese / eso / que", ex: "I know that you can do it." },
+    { en: "have", es: "tener / haber", ex: "I have a good plan." }
+  ],
+  // Día 3
+  [
+    { en: "for", es: "para / por", ex: "This lesson is for you." },
+    { en: "not", es: "no", ex: "It is not difficult." },
+    { en: "with", es: "con", ex: "Come with me today." },
+    { en: "you", es: "tú / usted / ustedes", ex: "Do you understand me?" }
+  ],
+  // Día 4
+  [
+    { en: "do", es: "hacer", ex: "What do you do?" },
+    { en: "at", es: "en (lugar/hora)", ex: "See you at seven." },
+    { en: "this", es: "este / esto", ex: "This song is great." },
+    { en: "but", es: "pero", ex: "I am tired, but happy." }
+  ],
+  // Día 5
+  [
+    { en: "from", es: "de / desde", ex: "Where are you from?" },
+    { en: "they", es: "ellos / ellas", ex: "They speak English well." },
+    { en: "say", es: "decir", ex: "How do you say that?" },
+    { en: "will", es: "auxiliar de futuro", ex: "I will practice tomorrow." }
+  ],
+  // Día 6
+  [
+    { en: "one", es: "uno", ex: "One hour every day." },
+    { en: "all", es: "todo / todos", ex: "All my friends are here." },
+    { en: "would", es: "haría (condicional)", ex: "I would like some water." },
+    { en: "there", es: "allí / hay", ex: "There is a new mission." }
+  ],
+  // Día 7
+  [
+    { en: "what", es: "qué / cuál", ex: "What time is it?" },
+    { en: "so", es: "así que / tan", ex: "So, let's begin now." },
+    { en: "up", es: "arriba", ex: "Wake up early!" },
+    { en: "out", es: "fuera", ex: "Let's go out tonight." }
+  ]
+];
+
+// Frases estilo Pimsleur por día (Escuchar, entender y repetir en voz alta)
 const PIMSLEUR_DRILLS = [
+  [
+    { promptEs: "Disculpe, ¿entiende usted inglés?", targetEn: "Excuse me, do you understand English?" },
+    { promptEs: "Sí, entiendo un poco.", targetEn: "Yes, I understand a little." },
+    { promptEs: "Estoy aprendiendo inglés todos los días.", targetEn: "I am learning English every day." },
+    { promptEs: "¿Dónde está el hotel, por favor?", targetEn: "Where is the hotel, please?" }
+  ],
+  [
+    { promptEs: "Quisiera tomar un café, por favor.", targetEn: "I would like to drink a coffee, please." },
+    { promptEs: "¿Cuánto cuesta esto?", targetEn: "How much does this cost?" },
+    { promptEs: "No hablo muy rápido todavía.", targetEn: "I do not speak very fast yet." },
+    { promptEs: "¿Puede repetir eso, por favor?", targetEn: "Can you repeat that, please?" }
+  ],
+  [
+    { promptEs: "Hoy voy a estudiar durante una hora.", targetEn: "Today I am going to study for one hour." },
+    { promptEs: "Me gusta mucho esta música.", targetEn: "I like this music very much." },
+    { promptEs: "¿A qué hora empieza el trabajo?", targetEn: "What time does work start?" },
+    { promptEs: "Nos vemos mañana por la mañana.", targetEn: "See you tomorrow morning." }
+  ]
+];
+
+// Canciones educativas embebidas (YouTube ID + Letra bilingüe clave)
+const SONGS_PLAYLIST = [
   {
-    promptEs: "Di en voz alta: 'Yo quiero aprender inglés hoy.'",
-    targetEn: "I want to learn English today",
-    meaningEs: "Quiero aprender inglés hoy."
+    title: "Count On Me — Bruno Mars (Vocabulario de amistad y promesas)",
+    youtubeId: "6k8cpUkKK4c",
+    lyrics: [
+      { en: "If you ever find yourself stuck in the middle of the sea", es: "Si alguna vez te encuentras atrapado en medio del mar" },
+      { en: "I'll sail the world to find you", es: "Navegaré el mundo para encontrarte" },
+      { en: "You can count on me like one, two, three", es: "Puedes contar conmigo como uno, dos, tres" },
+      { en: "I'll be there and I know when I need it", es: "Estaré ahí y sé que cuando lo necesite" }
+    ]
   },
   {
-    promptEs: "Di en voz alta: '¿Puedes ayudarme con esta palabra?'",
-    targetEn: "Can you help me with this word",
-    meaningEs: "¿Puedes ayudarme con esta palabra?"
+    title: "Lemon Tree — Fools Garden (Presente continuo y acciones diarias)",
+    youtubeId: "wCQfkEkePx8",
+    lyrics: [
+      { en: "I'm sitting here in the boring room", es: "Estoy sentado aquí en la habitación aburrida" },
+      { en: "It's just another rainy Sunday afternoon", es: "Es solo otra tarde lluviosa de domingo" },
+      { en: "I'm wasting my time, I got nothing to do", es: "Estoy perdiendo mi tiempo, no tengo nada que hacer" },
+      { en: "I'm driving around in my car", es: "Estoy conduciendo por ahí en mi auto" }
+    ]
   },
   {
-    promptEs: "Di en voz alta: 'Yo trabajo aquí y estudio cada día.'",
-    targetEn: "I work here and study every day",
-    meaningEs: "Trabajo aquí y estudio cada día."
-  },
-  {
-    promptEs: "Di en voz alta: 'No entiendo esto, ¿puedes repetir?'",
-    targetEn: "I do not understand this, can you repeat",
-    meaningEs: "No entiendo esto, ¿puedes repetir?"
-  },
-  {
-    promptEs: "Di en voz alta: 'Tengo una pregunta sobre esta frase.'",
-    targetEn: "I have a question about this sentence",
-    meaningEs: "Tengo una pregunta sobre esta frase."
-  },
-  {
-    promptEs: "Di en voz alta: '¿Qué significa esto en español?'",
-    targetEn: "What does this mean in Spanish",
-    meaningEs: "¿Qué significa esto en español?"
-  },
-  {
-    promptEs: "Di en voz alta: 'Estoy practicando inglés todos los días.'",
-    targetEn: "I am practicing English every day",
-    meaningEs: "Estoy practicando inglés todos los días."
-  },
-  {
-    promptEs: "Di en voz alta: 'Necesito un poco más de tiempo.'",
-    targetEn: "I need a little more time",
-    meaningEs: "Necesito un poco más de tiempo."
+    title: "Stand By Me — Ben E. King (Clásico lento y pronunciación clara)",
+    youtubeId: "hwZNL7QVJjE",
+    lyrics: [
+      { en: "When the night has come and the land is dark", es: "Cuando la noche ha llegado y la tierra está oscura" },
+      { en: "And the moon is the only light we'll see", es: "Y la luna es la única luz que veremos" },
+      { en: "No, I won't be afraid, just as long as you stand by me", es: "No, no tendré miedo, siempre y cuando estés junto a mí" }
+    ]
   }
 ];
 
-const MUSIC_TRACKS = [
+// Videos cortos educativos (~10-15 min) con control de subtítulos según el mes
+const SHORT_VIDEOS = [
   {
-    title: "Sesión Musical Práctica #1 — Vocabulario Cotidiano",
-    embedUrl: "https://www.youtube.com/embed/videoseries?list=PL8dPuuaLjXtNgK6MZucdYldNkMybYIHKR",
-    watchUrl: "https://www.youtube.com/results?search_query=english+listening+practice+with+lyrics",
-    keyWords: ["every day", "feel", "know", "time", "world"],
-    notes: "Escucha el ritmo y anota 3 expresiones repetidas en tu cuaderno."
+    title: "Conversación Cotidiana en Inglés (Situaciones Reales)",
+    youtubeId: "henIVlCPVIY",
+    tip: "Presta atención a cómo conectan las palabras al hablar rápido."
   },
   {
-    title: "Sesión Musical Práctica #2 — Escucha Activa y Expresiones",
-    embedUrl: "https://www.youtube.com/embed/videoseries?list=PL8dPuuaLjXtNgK6MZucdYldNkMybYIHKR",
-    watchUrl: "https://www.youtube.com/results?search_query=learn+english+through+songs+subtitles",
-    keyWords: ["always", "never", "way", "heart", "stay"],
-    notes: "Identifica verbos en presente y compáralos con las 100 palabras base."
-  }
-];
-
-const VIDEO_LESSONS = [
-  {
-    title: "Video / Escena Práctica #1 — Conversación Diaria (Subtítulos ES)",
-    embedUrl: "https://www.youtube.com/embed/videoseries?list=PL8dPuuaLjXtNgK6MZucdYldNkMybYIHKR",
-    watchUrl: "https://www.youtube.com/results?search_query=english+conversation+practice+spanish+subtitles",
-    subtitleTip: "Fase inicial: activa los subtítulos en español (CC) para seguir la historia sin frustrarte, y anota frases cortas.",
-    phrases: ["What do you mean?", "Let me see.", "That sounds good."]
+    title: "Historias Cortas en Inglés para Entrenar el Oído",
+    youtubeId: "t2z_y1H3fE8",
+    tip: "Anota 3 expresiones que se repitan en el diálogo."
   },
   {
-    title: "Video / Escena Práctica #2 — Situaciones Reales (Subtítulos ES)",
-    embedUrl: "https://www.youtube.com/embed/videoseries?list=PL8dPuuaLjXtNgK6MZucdYldNkMybYIHKR",
-    watchUrl: "https://www.youtube.com/results?search_query=daily+english+phrases+with+spanish+subtitles",
-    subtitleTip: "Escucha el tono de voz, pausa mentalmente y anota 2 o 3 expresiones útiles en tu hoja.",
-    phrases: ["I'm on my way.", "Take your time.", "No problem at all."]
+    title: "Inglés en el Trabajo y Viajes — Diálogos Prácticos",
+    youtubeId: "7S5TDrAWQSA",
+    tip: "Intenta anticipar lo que responderá el personaje."
   }
 ];
 
-const WORDS_100 = [
-  ["the", "el / la / los / las"], ["be", "ser / estar"], ["to", "a / para"], ["of", "de"],
-  ["and", "y"], ["a", "un / una"], ["in", "en (dentro)"], ["that", "ese / esa / que"],
-  ["have", "tener / haber"], ["i", "yo"], ["it", "eso / ello"], ["for", "para / por"],
-  ["not", "no"], ["on", "sobre / en"], ["with", "con"], ["he", "él"],
-  ["as", "como / ya que"], ["you", "tú / usted / ustedes"], ["do", "hacer / auxiliar"], ["at", "en (punto/hora)"],
-  ["this", "este / esta"], ["but", "pero"], ["his", "su (de él)"], ["by", "por / junto a"],
-  ["from", "desde / de"], ["they", "ellos / ellas"], ["we", "nosotros"], ["say", "decir"],
-  ["her", "la / le / su (de ella)"], ["she", "ella"], ["or", "o"], ["an", "un / una"],
-  ["will", "futuro (will)"], ["my", "mi / mis"], ["one", "uno / una"], ["all", "todo / todos"],
-  ["would", "condicional (would)"], ["there", "ahí / hay"], ["their", "su / sus (de ellos)"], ["what", "qué / cuál"],
-  ["so", "así que / tan"], ["up", "arriba"], ["out", "fuera"], ["if", "si (condición)"],
-  ["about", "sobre / acerca de"], ["who", "quién / quienes"], ["get", "obtener / conseguir / llegar"], ["which", "cuál / que"],
-  ["go", "ir"], ["me", "me / mí"], ["when", "cuándo"], ["make", "hacer / fabricar"],
-  ["can", "poder / saber"], ["like", "gustar / como"], ["time", "tiempo / vez"], ["no", "no / ningún"],
-  ["just", "solo / justo"], ["him", "lo / le / él"], ["know", "saber / conocer"], ["take", "tomar / llevar"],
-  ["people", "personas / gente"], ["into", "hacia adentro / en"], ["year", "año"], ["your", "tu / su (de ti/ustedes)"],
-  ["good", "bueno / bien"], ["some", "algo / algunos"], ["could", "podría"], ["them", "los / las / les / ellos"],
-  ["see", "ver"], ["other", "otro / otra"], ["than", "que (comparación)"], ["then", "luego / entonces"],
-  ["now", "ahora"], ["look", "mirar / verse"], ["only", "solo / únicamente"], ["come", "venir"],
-  ["its", "su (de eso)"], ["over", "sobre / encima / terminado"], ["think", "pensar / creer"], ["also", "también"],
-  ["back", "atrás / de vuelta"], ["after", "después de"], ["use", "usar"], ["two", "dos"],
-  ["how", "cómo"], ["our", "nuestro / nuestra"], ["work", "trabajar / trabajo / funcionar"], ["first", "primero"],
-  ["well", "bien / pues"], ["way", "camino / forma / manera"], ["even", "incluso / hasta"], ["new", "nuevo"],
-  ["want", "querer"], ["because", "porque"], ["any", "cualquier / algún / nada"], ["these", "estos / estas"],
-  ["give", "dar"], ["day", "día"], ["most", "la mayoría / más"], ["us", "nos / nosotros"]
+// ==========================================
+// 3. ESTADO DEL JUEGO Y PERSISTENCIA
+// ==========================================
+const MISSION_DURATIONS = [20 * 60, 15 * 60, 15 * 60, 10 * 60]; // 20m, 15m, 15m, 10m = 60m
+const MISSION_NAMES = [
+  "Misión 1: Oído y Voz (Pimsleur)",
+  "Misión 2: Música y Letra",
+  "Misión 3: Video / Serie por Nivel",
+  "Misión 4: Palabras y Editor Evaluador"
 ];
 
-function loadState() {
-  const defaults = {
-    currentMonth: 1,
-    activeMission: 0,
-    unlockedUpTo: 0,
-    completedMissions: [],
-    missionSecondsRemaining: MISSIONS[0].minutes * 60,
-    totalSessionSeconds: 0,
-    isRunning: false,
-    streakDays: 1,
-    weeklySessions: 0,
-    cycleIndex: 0,
-    wordBatchIndex: 0,
-    drillIndex: 0,
-    lastVoiceFeedback: null,
-    lastWritingFeedback: null
-  };
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-    return { ...defaults, ...saved };
-  } catch {
-    return defaults;
-  }
-}
+let state = JSON.parse(localStorage.getItem("ingles6m_game_v2")) || {
+  month: 1,
+  day: 1,
+  streak: 1,
+  xp: 0,
+  currentMission: 0,
+  missionRemaining: MISSION_DURATIONS[0],
+  sessionElapsed: 0,
+  drillIndex: 0,
+  hideWordsForTest: false
+};
 
-let state = loadState();
 let timerInterval = null;
+let isRunning = false;
 
 function saveState() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  localStorage.setItem("ingles6m_game_v2", JSON.stringify(state));
 }
 
-function formatMMSS(sec) {
-  const safe = Math.max(0, Math.floor(sec));
-  const m = Math.floor(safe / 60);
-  const s = safe % 60;
-  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+// ==========================================
+// 4. CRONÓMETRO AUTOMÁTICO ENCADENADO (60 MIN)
+// ==========================================
+function formatTime(sec) {
+  const m = Math.floor(sec / 60).toString().padStart(2, "0");
+  const s = (sec % 60).toString().padStart(2, "0");
+  return `${m}:${s}`;
 }
 
-function playAlertTone() {
+function playBeep() {
   try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    const notes = [587.33, 783.99, 987.77];
-    notes.forEach((freq, idx) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.08, ctx.currentTime + idx * 0.16);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.16 + 0.25);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(ctx.currentTime + idx * 0.16);
-      osc.stop(ctx.currentTime + idx * 0.16 + 0.26);
-    });
-  } catch {
-    // Ignorar restricción inicial de audio
-  }
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(660, ctx.currentTime);
+    osc.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.35);
+  } catch (e) {}
 }
 
-function speakText(text, lang = "en-US") {
-  if (!("speechSynthesis" in window)) return;
+function updateHUD() {
+  const plan = SIX_MONTH_PLAN[state.month - 1];
+  document.getElementById("hudPhaseBadge").textContent = plan.phase;
+  document.getElementById("hudMissionName").textContent = MISSION_NAMES[state.currentMission];
+  document.getElementById("hudMonthBadge").textContent = `🗓️ Mes ${state.month} de 6`;
+  document.getElementById("hudDayBadge").textContent = `📆 Día ${state.day} / 30`;
+  document.getElementById("hudStreak").textContent = `🔥 Racha: ${state.streak} día(s)`;
+  document.getElementById("hudPoints").textContent = `⭐ ${state.xp} XP`;
+
+  document.getElementById("missionCountdown").textContent = formatTime(state.missionRemaining);
+  document.getElementById("sessionElapsed").textContent = `${formatTime(state.sessionElapsed)} / 60:00`;
+
+  const totalMissionSec = MISSION_DURATIONS[state.currentMission];
+  const pct = ((totalMissionSec - state.missionRemaining) / totalMissionSec) * 100;
+  document.getElementById("missionProgressBar").style.width = `${Math.min(100, pct)}%`;
+
+  document.querySelectorAll(".tab-btn").forEach((btn, idx) => {
+    btn.classList.toggle("active", idx === state.currentMission);
+  });
+}
+
+function tick() {
+  if (state.missionRemaining > 0) {
+    state.missionRemaining--;
+    state.sessionElapsed++;
+  } else {
+    // ¡Tiempo de la misión cumplido! Pasar automáticamente a la siguiente
+    playBeep();
+    state.xp += 50;
+    if (state.currentMission < 3) {
+      state.currentMission++;
+      state.missionRemaining = MISSION_DURATIONS[state.currentMission];
+      showAlert(`¡Misión completada (+50 XP)! Iniciando automáticamente: ${MISSION_NAMES[state.currentMission]}`);
+      renderMissionPanel();
+    } else {
+      // Completó la hora entera
+      clearInterval(timerInterval);
+      isRunning = false;
+      document.getElementById("btnStartPause").textContent = "▶ Iniciar Hora";
+      state.xp += 100;
+      showAlert("🏆 ¡FELICITACIONES! Completaste tu hora diaria de entrenamiento (+150 XP total).");
+    }
+  }
+  saveState();
+  updateHUD();
+}
+
+function showAlert(msg) {
+  const banner = document.getElementById("missionAlertBanner");
+  document.getElementById("missionAlertText").textContent = msg;
+  banner.classList.remove("hidden");
+}
+
+// ==========================================
+// 5. MOTOR DE VOZ Y EVALUACIÓN (WEB SPEECH API)
+// ==========================================
+function speakEnglish(text) {
+  if (!("speechSynthesis" in window)) {
+    alert("Tu navegador no soporta síntesis de voz. Usa Google Chrome.");
+    return;
+  }
   window.speechSynthesis.cancel();
   const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = lang;
-  utter.rate = 0.95;
+  utter.lang = "en-US";
+  utter.rate = 0.92; // Velocidad clara para entrenar oído
   window.speechSynthesis.speak(utter);
 }
 
-function normalizeTokens(text) {
-  return (text || "")
-    .toLowerCase()
-    .replace(/[^a-z'\s]/g, " ")
-    .split(/\s+/)
-    .filter(Boolean);
-}
+function evaluatePronunciation(targetText) {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const resultBox = document.getElementById("speechFeedback");
 
-function evaluateWritingAttempt(rawText, batchWords) {
-  const targetList = batchWords.map((w) => w[0].toLowerCase());
-  const targetSet = new Set(targetList);
-  const tokens = normalizeTokens(rawText);
-
-  const matched = [];
-  const seen = new Set();
-  for (const tok of tokens) {
-    if (targetSet.has(tok) && !seen.has(tok)) {
-      seen.add(tok);
-      matched.push(tok);
-    }
-  }
-  const missing = targetList.filter((w) => !seen.has(w));
-  const extra = tokens.filter((tok) => !targetSet.has(tok));
-  const score = Math.round((matched.length / Math.max(1, targetList.length)) * 100);
-  return { score, matched, missing, extra };
-}
-
-function evaluatePronunciationAttempt(spokenText, targetPhrase) {
-  const targetTokens = normalizeTokens(targetPhrase);
-  const spokenSet = new Set(normalizeTokens(spokenText));
-  const hits = targetTokens.filter((t) => spokenSet.has(t));
-  const misses = targetTokens.filter((t) => !spokenSet.has(t));
-  const accuracy = Math.round((hits.length / Math.max(1, targetTokens.length)) * 100);
-  return { spokenText, accuracy, hits, misses };
-}
-
-function handleMissionTimeFinished() {
-  state.isRunning = false;
-  clearInterval(timerInterval);
-  timerInterval = null;
-
-  const currentIdx = state.activeMission;
-  if (!state.completedMissions.includes(currentIdx)) {
-    state.completedMissions.push(currentIdx);
+  if (!SpeechRecognition) {
+    resultBox.innerHTML = `<span class="feedback-bad">Tu navegador no soporta reconocimiento de voz. Ábrelo en Google Chrome.</span>`;
+    return;
   }
 
-  playAlertTone();
+  const recognition = new SpeechRecognition();
+  recognition.lang = "en-US";
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
 
-  const banner = document.getElementById("missionAlertBanner");
-  const alertText = document.getElementById("missionAlertText");
+  resultBox.innerHTML = `<span class="feedback-warn">🎙️ Escuchando... Habla ahora en inglés.</span>`;
 
-  if (currentIdx < MISSIONS.length - 1) {
-    const nextIdx = currentIdx + 1;
-    state.unlockedUpTo = Math.max(state.unlockedUpTo, nextIdx);
-    state.activeMission = nextIdx;
-    state.missionSecondsRemaining = MISSIONS[nextIdx].minutes * 60;
-    alertText.textContent = `¡Tiempo cumplido en ${MISSIONS[currentIdx].shortTitle}! Pasas a: ${MISSIONS[nextIdx].title}.`;
-  } else {
-    state.weeklySessions += 1;
-    alertText.textContent = "¡Completaste las 4 misiones de tu hora! Se sumó +1 sesión a tu avance.";
-  }
+  recognition.onresult = (event) => {
+    const spoken = event.results[0][0].transcript;
+    const cleanTarget = targetText.toLowerCase().replace(/[?.!,']/g, "").trim();
+    const cleanSpoken = spoken.toLowerCase().replace(/[?.!,']/g, "").trim();
 
-  banner.classList.remove("hidden");
-  saveState();
-  renderAll();
-}
+    const targetWords = cleanTarget.split(" ");
+    const spokenWords = cleanSpoken.split(" ");
+    let matches = 0;
 
-function startTimer() {
-  if (state.isRunning) return;
-  state.isRunning = true;
-  saveState();
-  updateHudButtons();
+    const wordComparison = targetWords.map(w => {
+      if (spokenWords.includes(w)) {
+        matches++;
+        return `<span class="feedback-ok">${w}</span>`;
+      } else {
+        return `<span class="feedback-bad" style="text-decoration: underline;">${w}</span>`;
+      }
+    }).join(" ");
 
-  timerInterval = setInterval(() => {
-    if (!state.isRunning) return;
-    state.totalSessionSeconds = Math.min(3600, state.totalSessionSeconds + 1);
-    state.missionSecondsRemaining -= 1;
+    const accuracy = Math.round((matches / targetWords.length) * 100);
 
-    if (state.missionSecondsRemaining <= 0) {
-      state.missionSecondsRemaining = 0;
-      handleMissionTimeFinished();
-      return;
-    }
-
-    if (state.totalSessionSeconds % 5 === 0) {
+    if (accuracy >= 75) {
+      state.xp += 15;
       saveState();
+      updateHUD();
     }
-    updateHudClocks();
-  }, 1000);
+
+    resultBox.innerHTML = `
+      <p><strong>Lo que escuché:</strong> "${spoken}"</p>
+      <p><strong>Precisión:</strong> <span class="${accuracy >= 75 ? 'feedback-ok' : 'feedback-warn'}">${accuracy}%</span></p>
+      <p><strong>Detalle palabra por palabra:</strong> ${wordComparison}</p>
+      <p class="muted">${accuracy >= 75 ? "¡Excelente pronunciación! +15 XP. Pasa a la siguiente frase." : "Repite las palabras en rojo escuchando de nuevo el audio."}</p>
+    `;
+  };
+
+  recognition.onerror = (e) => {
+    resultBox.innerHTML = `<span class="feedback-bad">Error de micrófono (${e.error}). Asegúrate de dar permiso al micrófono en Chrome.</span>`;
+  };
+
+  recognition.start();
 }
 
-function pauseTimer() {
-  state.isRunning = false;
-  clearInterval(timerInterval);
-  timerInterval = null;
-  saveState();
-  updateHudButtons();
-}
+// ==========================================
+// 6. EVALUADOR INTELIGENTE DE VOCABULARIO (MISIÓN 4)
+// ==========================================
+function analyzeWrittenWords() {
+  const userInput = document.getElementById("userEditorInput").value;
+  const analysisBox = document.getElementById("editorAnalysisResult");
+  const todayWords = getTodayWords();
 
-function resetSession() {
-  pauseTimer();
-  state.activeMission = 0;
-  state.missionSecondsRemaining = MISSIONS[0].minutes * 60;
-  state.totalSessionSeconds = 0;
-  document.getElementById("missionAlertBanner").classList.add("hidden");
-  saveState();
-  renderAll();
-}
+  if (!userInput.trim()) {
+    analysisBox.innerHTML = `<p class="feedback-warn">⚠️ Escribe primero las palabras o frases que recuerdas antes de analizar.</p>`;
+    return;
+  }
 
-function updateHudButtons() {
-  const btn = document.getElementById("btnStartPause");
-  btn.textContent = state.isRunning ? "⏸ Pausar" : "▶ Iniciar";
-}
+  const normalizedInput = userInput.toLowerCase().replace(/[.,!?;"'()]/g, " ");
+  const inputTokens = normalizedInput.split(/\s+/).filter(Boolean);
 
-function getSixMonthPercent() {
-  const monthBase = ((state.currentMonth - 1) / 6) * 100;
-  const sessionBonus = (state.totalSessionSeconds / 3600) * (100 / 6);
-  return Math.min(100, Math.round(monthBase + sessionBonus));
-}
+  let learned = [];
+  let missing = [];
 
-function updateHudClocks() {
-  const missionObj = MISSIONS[state.activeMission];
-  const totalMissionSec = missionObj.minutes * 60;
-  const elapsedInMission = Math.max(0, totalMissionSec - state.missionSecondsRemaining);
-  const pct = Math.min(100, Math.round((elapsedInMission / Math.max(1, totalMissionSec)) * 100));
-  const sixMonthPct = getSixMonthPercent();
-
-  document.getElementById("hudMissionName").textContent = missionObj.title;
-  document.getElementById("missionCountdown").textContent = formatMMSS(state.missionSecondsRemaining);
-  document.getElementById("sessionElapsed").textContent = `${formatMMSS(state.totalSessionSeconds)} / 60:00`;
-  document.getElementById("missionProgressBar").style.width = `${pct}%`;
-  document.getElementById("hudMonthProgress").textContent = `🗓️ Mes ${state.currentMonth}/6 (${sixMonthPct}%)`;
-  document.getElementById("hudStreak").textContent = `🔥 Racha: ${state.streakDays} día(s)`;
-  document.getElementById("hudWeekly").textContent = `📅 Semanal: ${state.weeklySessions}/4`;
-}
-
-function renderTabs() {
-  document.querySelectorAll(".tab-btn").forEach((btn) => {
-    const idx = Number(btn.dataset.mission);
-    btn.classList.toggle("active", idx === state.activeMission);
-    btn.classList.toggle("unlocked-badge", state.completedMissions.includes(idx));
+  todayWords.forEach(item => {
+    if (inputTokens.includes(item.en.toLowerCase())) {
+      learned.push(item);
+    } else {
+      missing.push(item);
+    }
   });
+
+  // Detectar palabras sospechosas / posibles errores ortográficos cercanos
+  const targetList = todayWords.map(w => w.en.toLowerCase());
+  const nearMisses = [];
+  inputTokens.forEach(token => {
+    if (!targetList.includes(token) && token.length >= 2) {
+      targetList.forEach(target => {
+        if (Math.abs(token.length - target.length) <= 1 && (token[0] === target[0])) {
+          nearMisses.push({ typed: token, expected: target });
+        }
+      });
+    }
+  });
+
+  const score = Math.round((learned.length / todayWords.length) * 100);
+  if (score === 100) {
+    state.xp += 30;
+    saveState();
+    updateHUD();
+  }
+
+  analysisBox.innerHTML = `
+    <h4>📊 Diagnóstico de tu Escritura (${score}% de precisión)</h4>
+    <p class="feedback-ok">✅ Correctas (${learned.length}/${todayWords.length}): ${learned.map(w => `<strong>${w.en}</strong> (${w.es})`).join(", ") || "Ninguna aún"}</p>
+    <p class="feedback-bad">❌ Te faltaron por recordar: ${missing.map(w => `<strong>${w.en}</strong> (${w.es})`).join(", ") || "¡Ninguna, las lograste todas!"}</p>
+    ${nearMisses.length > 0 ? `<p class="feedback-warn">✏️ Posible error de ortografía: escribiste <em>"${nearMisses[0].typed}"</em>, ¿quisiste escribir <strong>"${nearMisses[0].expected}"</strong>?</p>` : ""}
+    <p class="muted" style="margin-top:8px;">💡 Consejo: Borra el texto, oculta las palabras arriba e inténtalo de nuevo hasta lograr el 100%.</p>
+  `;
 }
 
+function getTodayWords() {
+  const idx = (state.day - 1) % DAILY_VOCAB_BANK.length;
+  return DAILY_VOCAB_BANK[idx];
+}
+
+// ==========================================
+// 7. RENDERIZADO DE CADA MISIÓN
+// ==========================================
 function renderMissionPanel() {
   const panel = document.getElementById("missionPanel");
-  const idx = state.activeMission;
-  const m = MISSIONS[idx];
+  const plan = SIX_MONTH_PLAN[state.month - 1];
 
-  if (idx === 0) {
-    const drill = PIMSLEUR_DRILLS[state.drillIndex % PIMSLEUR_DRILLS.length];
-    const voiceFb = state.lastVoiceFeedback;
+  // MISIÓN 1: OÍDO Y VOZ (PIMSLEUR INTERACTIVO)
+  if (state.currentMission === 0) {
+    const dayDrills = PIMSLEUR_DRILLS[(state.day - 1) % PIMSLEUR_DRILLS.length];
+    const drill = dayDrills[state.drillIndex % dayDrills.length];
 
     panel.innerHTML = `
-      <h2>${m.title}</h2>
-      <p class="muted">Escucha la indicación, responde en voz alta y evalúa tu pronunciación antes de avanzar.</p>
-      <div class="paper-tip">
-        <strong>Dinámica tipo Pimsleur:</strong> Primero intenta responder en voz alta antes de escuchar el modelo en inglés.
-      </div>
-      <p><strong>Indicador:</strong> ${drill.promptEs}</p>
-      <p><strong>Frase objetivo:</strong> <span class="highlight-text">${drill.targetEn}</span> (${drill.meaningEs})</p>
-      <div class="hud-controls">
-        <button class="btn btn-primary" id="btnSpeakTarget">🔊 Escuchar en inglés</button>
-        <button class="btn" id="btnMicCheck">🎤 Evaluar mi voz</button>
-        <button class="btn btn-ghost" id="btnNextDrill">Siguiente frase ⏭</button>
-      </div>
-      <div class="feedback-box" id="voiceFeedbackBox">
-        ${
-          voiceFb
-            ? `<p><strong>Escuchado:</strong> "${voiceFb.spokenText}" — <span class="${voiceFb.accuracy >= 75 ? "tag-ok" : "tag-warn"}">Precisión: ${voiceFb.accuracy}%</span></p>
-               <p><span class="tag-ok">Bien dichas:</span> ${voiceFb.hits.join(", ") || "Ninguna aún"}</p>
-               <p><span class="tag-bad">Por mejorar:</span> ${voiceFb.misses.join(", ") || "¡Excelente, todas claras!"}</p>`
-            : `<p class="muted">Pulsa <strong>Evaluar mi voz</strong> y di la frase en inglés para recibir retroalimentación.</p>`
-        }
+      <h2>🎧 Misión 1: Oído y Voz (20 min) — Día ${state.day}</h2>
+      <p class="muted">Escucha la situación en español, piensa cómo decirla, escucha el audio nativo y repítelo en voz alta.</p>
+      
+      <div class="checklist-box">
+        <p class="muted">Frase ${ (state.drillIndex % dayDrills.length) + 1 } de ${dayDrills.length}:</p>
+        <h3 style="margin: 8px 0;">🇪🇸 "${drill.promptEs}"</h3>
+        <p style="font-size: 1.15rem; color: var(--accent); margin-bottom: 12px;">🇺🇸 <strong>${drill.targetEn}</strong></p>
+        
+        <div class="hud-controls" style="justify-content: flex-start;">
+          <button class="btn btn-primary" onclick="speakEnglish('${drill.targetEn.replace(/'/g, "\\'")}')">🔊 Escuchar Pronunciación</button>
+          <button class="btn btn-accent" onclick="evaluatePronunciation('${drill.targetEn.replace(/'/g, "\\'")}')">🎙️ Hablar y Calificarme</button>
+          <button class="btn btn-ghost" onclick="nextDrill()">Siguiente Frase →</button>
+        </div>
+
+        <div id="speechFeedback" class="checklist-box" style="background: var(--bg); margin-top: 14px;">
+          Presiona <strong>🔊 Escuchar</strong> y luego <strong>🎙️ Hablar y Calificarme</strong> para analizar tu voz.
+        </div>
       </div>
     `;
-
-    document.getElementById("btnSpeakTarget").onclick = () => speakText(drill.targetEn, "en-US");
-    document.getElementById("btnNextDrill").onclick = () => {
-      state.drillIndex = (state.drillIndex + 1) % PIMSLEUR_DRILLS.length;
-      state.lastVoiceFeedback = null;
-      saveState();
-      renderMissionPanel();
-    };
-    document.getElementById("btnMicCheck").onclick = () => {
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRec) {
-        state.lastVoiceFeedback = {
-          spokenText: "(Reconocimiento no disponible en este navegador)",
-          accuracy: 0,
-          hits: [],
-          misses: normalizeTokens(drill.targetEn)
-        };
-        saveState();
-        renderMissionPanel();
-        return;
-      }
-      const rec = new SpeechRec();
-      rec.lang = "en-US";
-      rec.interimResults = false;
-      rec.maxAlternatives = 1;
-      rec.onresult = (ev) => {
-        const transcript = ev.results?.[0]?.[0]?.transcript || "";
-        state.lastVoiceFeedback = evaluatePronunciationAttempt(transcript, drill.targetEn);
-        saveState();
-        renderMissionPanel();
-      };
-      rec.onerror = () => {
-        state.lastVoiceFeedback = {
-          spokenText: "No se detectó audio claro o faltó permiso de micrófono",
-          accuracy: 0,
-          hits: [],
-          misses: normalizeTokens(drill.targetEn)
-        };
-        saveState();
-        renderMissionPanel();
-      };
-      rec.start();
-    };
-    return;
   }
 
-  if (idx === 1) {
-    const track = MUSIC_TRACKS[state.cycleIndex % MUSIC_TRACKS.length];
+  // MISIÓN 2: MÚSICA CON SUBTÍTULOS DENTRO DE LA APP
+  else if (state.currentMission === 1) {
+    const song = SONGS_PLAYLIST[(state.day - 1) % SONGS_PLAYLIST.length];
+    const lyricsHtml = song.lyrics.map(line => `
+      <div style="margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px;">
+        <div style="color: #fff; font-weight: 600;">🇺🇸 ${line.en}</div>
+        <div class="muted">🇪🇸 ${line.es}</div>
+      </div>
+    `).join("");
+
     panel.innerHTML = `
-      <h2>${m.title}</h2>
-      <p class="muted">Reproductor integrado para escuchar canciones/prácticas en inglés y detectar vocabulario.</p>
-      <div class="paper-tip">
-        <strong>Sugerencia con lápiz y papel:</strong> Toma hoja y lápiz y anota 3 expresiones o palabras que reconozcas mientras suena la música.
+      <h2>🎵 Misión 2: Música para Educar el Oído (15 min)</h2>
+      <p class="muted">No salgas de la app: reproduce la canción aquí mismo mientras sigues la letra en inglés y español.</p>
+      
+      <div class="grid-2">
+        <div>
+          <h4 style="margin-bottom: 8px;">${song.title}</h4>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/${song.youtubeId}?cc_load_policy=1&cc_lang_pref=es" allowfullscreen></iframe>
+          </div>
+        </div>
+        <div class="checklist-box" style="margin-top: 0;">
+          <h4>📜 Letra Clave para Cantar y Memorizar</h4>
+          <div style="margin-top: 10px;">${lyricsHtml}</div>
+        </div>
       </div>
-      <p><strong>${track.title}</strong> — <span class="muted">${track.notes}</span></p>
-      <div class="media-frame-wrap">
-        <iframe src="${track.embedUrl}" allow="autoplay; encrypted-media" allowfullscreen title="Reproductor de música"></iframe>
-      </div>
-      <p><strong>Palabras clave de esta tanda:</strong> ${track.keyWords.map((w) => `<span class="pill">${w}</span>`).join(" ")}</p>
-      <a class="btn btn-sm btn-ghost" href="${track.watchUrl}" target="_blank" rel="noopener noreferrer">Abrir búsqueda alternativa si el reproductor lo bloquea ↗</a>
     `;
-    return;
   }
 
-  if (idx === 2) {
-    const lesson = VIDEO_LESSONS[state.cycleIndex % VIDEO_LESSONS.length];
+  // MISIÓN 3: VIDEO / SERIE CON REGLA DE SUBTÍTULOS SEGÚN EL MES
+  else if (state.currentMission === 2) {
+    const vid = SHORT_VIDEOS[(state.day - 1) % SHORT_VIDEOS.length];
+    // Mes 1-2: Subtítulos español | Mes 3-4: Subtítulos inglés | Mes 5-6: Sin subtítulos
+    let subParams = "cc_load_policy=1&cc_lang_pref=es";
+    if (state.month === 3 || state.month === 4) subParams = "cc_load_policy=1&cc_lang_pref=en";
+    if (state.month >= 5) subParams = "cc_load_policy=0";
+
     panel.innerHTML = `
-      <h2>${m.title}</h2>
-      <p class="muted">Reproductor integrado de video/escena para entrenar el oído en contexto.</p>
-      <div class="paper-tip">
-        <strong>Lápiz y papel:</strong> ${lesson.subtitleTip}
+      <h2>🎬 Misión 3: Inmersión con Video Corto (15 min)</h2>
+      <p class="feedback-warn">${plan.subtitleRule}</p>
+      
+      <div class="grid-2">
+        <div>
+          <h4 style="margin-bottom: 8px;">${vid.title}</h4>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/${vid.youtubeId}?${subParams}" allowfullscreen></iframe>
+          </div>
+        </div>
+        <div class="checklist-box" style="margin-top: 0;">
+          <h4>🎯 Tu objetivo en estos 15 minutos:</h4>
+          <p style="margin: 8px 0;">${vid.tip}</p>
+          <p class="muted">En el video guía se recomienda no solo ver pasivamente, sino detectar las palabras que más se repiten y anotarlas.</p>
+        </div>
       </div>
-      <p><strong>${lesson.title}</strong></p>
-      <div class="media-frame-wrap">
-        <iframe src="${lesson.embedUrl}" allow="autoplay; encrypted-media" allowfullscreen title="Reproductor de video"></iframe>
-      </div>
-      <p><strong>Expresiones para cazar al oído:</strong> ${lesson.phrases.map((p) => `<span class="pill">${p}</span>`).join(" ")}</p>
-      <a class="btn btn-sm btn-ghost" href="${lesson.watchUrl}" target="_blank" rel="noopener noreferrer">Abrir alternativa en nueva pestaña ↗</a>
     `;
-    return;
   }
 
-  const batchSize = 10;
-  const totalBatches = Math.ceil(WORDS_100.length / batchSize);
-  const currentBatch = state.wordBatchIndex % totalBatches;
-  const startIdx = currentBatch * batchSize;
-  const batchWords = WORDS_100.slice(startIdx, startIdx + batchSize);
-  const fb = state.lastWritingFeedback;
+  // MISIÓN 4: VOCABULARIO DEL DÍA + EDITOR EVALUADOR
+  else if (state.currentMission === 3) {
+    const todayWords = getTodayWords();
+    const wordsDisplay = state.hideWordsForTest
+      ? `<p class="feedback-warn">🙈 Palabras ocultas (Modo Examen). ¡Escríbelas de memoria abajo!</p>`
+      : todayWords.map(w => `
+          <div class="word-chip">
+            <strong>${w.en}</strong> = ${w.es} <br/>
+            <span class="muted" style="font-size:0.78rem;">Ej: "${w.ex}"</span>
+            <button class="btn btn-sm btn-ghost" style="margin-left:6px;" onclick="speakEnglish('${w.en}')">🔊</button>
+          </div>
+        `).join("");
 
-  panel.innerHTML = `
-    <h2>${m.title}</h2>
-    <p class="muted">
-      Tanda ${currentBatch + 1} de ${totalBatches} (palabras ${startIdx + 1} a ${startIdx + batchWords.length} de las 100 más comunes).
-    </p>
-    <div class="paper-tip">
-      <strong>Paso 1 (Lápiz y papel):</strong> Te sugiero tomar <strong>lápiz y papel</strong>, leer en voz alta estas palabras y practicar escribiéndolas en tu hoja antes de pasar al editor.
-    </div>
-    <div class="word-grid">
-      ${batchWords
-        .map(
-          ([en, es]) => `
-        <div class="word-chip">
-          <strong>${en}</strong>
-          <span>${es}</span>
-        </div>`
-        )
-        .join("")}
-    </div>
-    <div class="hud-controls">
-      <button class="btn btn-sm btn-ghost" id="btnPrevBatch">← Tanda anterior</button>
-      <button class="btn btn-sm btn-ghost" id="btnNextBatch">Siguiente tanda →</button>
-    </div>
-
-    <div style="margin-top: 14px;">
-      <label for="memoryEditor"><strong>Paso 2 (Editor de memoria):</strong> Escribe aquí las palabras o frases que memorizaste. No se evalúa mientras escribes; se analiza únicamente cuando pulses <em>Analizar</em>.</label>
-      <textarea id="memoryEditor" class="editor-box" placeholder="Escribe aquí lo que recuerdas de esta tanda..."></textarea>
-      <div class="hud-controls" style="margin-top: 8px;">
-        <button class="btn btn-accent" id="btnAnalyzeWriting">Analizar mi escritura</button>
-        <button class="btn btn-ghost" id="btnClearEditor">Limpiar</button>
+    panel.innerHTML = `
+      <h2>✍️ Misión 4: Meta 100 Palabras y Editor Evaluador (10 min)</h2>
+      <p class="muted">Paso 1: Memoriza las 4 palabras de hoy (llevas <strong>${Math.min(100, state.day * 4)} / 100</strong> palabras del Mes 1). Paso 2: Ocúltalas, escríbelas en el editor y presiona <strong>Analizar</strong>.</p>
+      
+      <div class="checklist-box">
+        <div class="cycle-row">
+          <h4>📚 Palabras Precargadas — Día ${state.day}</h4>
+          <button class="btn btn-sm btn-ghost" onclick="toggleHideWords()">
+            ${state.hideWordsForTest ? "👁️ Mostrar Palabras" : "🙈 Ocultar para Evaluarme"}
+          </button>
+        </div>
+        <div style="margin-top: 10px;">${wordsDisplay}</div>
       </div>
-    </div>
 
-    <div class="feedback-box" id="writingFeedbackBox">
-      ${
-        fb
-          ? `<p><strong>Resultado del análisis:</strong> <span class="${fb.score >= 70 ? "tag-ok" : "tag-warn"}">${fb.score}% de coincidencia con esta tanda</span></p>
-             <p><span class="tag-ok">Bien escritas:</span> ${fb.matched.join(", ") || "Ninguna aún"}</p>
-             <p><span class="tag-bad">Te faltaron de esta tanda:</span> ${fb.missing.join(", ") || "¡Completaste toda la tanda!"}</p>
-             <p><span class="tag-warn">Otras palabras escritas:</span> ${fb.extra.join(", ") || "Ninguna extra"}</p>`
-          : `<p class="muted">Termina de escribir lo que memorizaste y pulsa <strong>Analizar mi escritura</strong> para ver qué está bien y qué debes corregir.</p>`
-      }
-    </div>
-  `;
-
-  document.getElementById("btnPrevBatch").onclick = () => {
-    state.wordBatchIndex = (currentBatch - 1 + totalBatches) % totalBatches;
-    state.lastWritingFeedback = null;
-    saveState();
-    renderMissionPanel();
-  };
-
-  document.getElementById("btnNextBatch").onclick = () => {
-    state.wordBatchIndex = (currentBatch + 1) % totalBatches;
-    state.lastWritingFeedback = null;
-    saveState();
-    renderMissionPanel();
-  };
-
-  document.getElementById("btnClearEditor").onclick = () => {
-    document.getElementById("memoryEditor").value = "";
-    state.lastWritingFeedback = null;
-    saveState();
-    renderMissionPanel();
-  };
-
-  document.getElementById("btnAnalyzeWriting").onclick = () => {
-    const textVal = document.getElementById("memoryEditor").value;
-    state.lastWritingFeedback = evaluateWritingAttempt(textVal, batchWords);
-    saveState();
-    renderMissionPanel();
-  };
+      <div class="checklist-box">
+        <h4>📝 Editor de Evaluación Automática</h4>
+        <p class="muted">Escribe las palabras en inglés que recuerdas (o úsalas dentro de frases):</p>
+        <textarea id="userEditorInput" class="editor-box" placeholder="Escribe aquí las palabras en inglés que memorizaste hoy..."></textarea>
+        <button class="btn btn-accent" onclick="analyzeWrittenWords()">🔍 Analizar y Calificar mi Escritura</button>
+        <div id="editorAnalysisResult" class="checklist-box" style="background: var(--bg);"></div>
+      </div>
+    `;
+  }
 }
 
-function renderSixMonthRoadmap() {
-  const monthObj = SIX_MONTH_PLAN[state.currentMonth - 1] || SIX_MONTH_PLAN[0];
-  const pct = getSixMonthPercent();
-
-  document.getElementById("sixMonthSummaryText").textContent =
-    `Mes ${monthObj.month} de 6 (${monthObj.phase}) • Avance acumulado: ${pct}% • Meta: ${monthObj.vocab} • ${monthObj.subtitles}.`;
-  document.getElementById("sixMonthBar").style.width = `${pct}%`;
-
-  const cardsEl = document.getElementById("sixMonthCards");
-  cardsEl.innerHTML = SIX_MONTH_PLAN.map((item) => {
-    const isCurrent = item.month === state.currentMonth;
-    const isDone = item.month < state.currentMonth;
-    return `
-      <div class="word-chip" style="${isCurrent ? "border-color: var(--accent);" : ""}">
-        <strong>Mes ${item.month}: ${item.phase} ${isDone ? "✓" : isCurrent ? "• Actual" : ""}</strong>
-        <span>${item.vocab} (${item.subtitles})</span>
-      </div>`;
-  }).join("");
-}
-
-function renderWeeklyAndCycle() {
-  const weekNum = (state.cycleIndex % 4) + 1;
-  const monthObj = SIX_MONTH_PLAN[state.currentMonth - 1] || SIX_MONTH_PLAN[0];
-  document.getElementById("cycleLabel").textContent = `Ciclo actual: Semana ${weekNum} (Mes ${state.currentMonth}/6)`;
-
-  const weeklyGoals = [
-    { label: "Completar 4 sesiones de 1 hora esta semana", done: state.weeklySessions >= 4 },
-    { label: "Practicar pronunciación en Misión 1", done: Boolean(state.lastVoiceFeedback) },
-    { label: "Analizar al menos una tanda de palabras", done: Boolean(state.lastWritingFeedback) }
-  ];
-
-  const listEl = document.getElementById("weeklyMissionsList");
-  listEl.innerHTML = weeklyGoals
-    .map(
-      (g) => `
-    <li class="weekly-item">
-      <span>${g.label}</span>
-      <strong>${g.done ? "✅ Listo" : "⏳ En curso"}</strong>
-    </li>`
-    )
-    .join("");
-
-  const startWord = (state.wordBatchIndex % 10) * 10 + 1;
-  document.getElementById("todayFocusText").textContent =
-    `Mes ${state.currentMonth} (${monthObj.phase}) • ${monthObj.focus} Hoy: 100 Palabras #${startWord}–#${startWord + 9} con papel y editor.`;
-}
-
-function renderAll() {
-  updateHudClocks();
-  updateHudButtons();
-  renderTabs();
+function nextDrill() {
+  state.drillIndex++;
+  saveState();
   renderMissionPanel();
-  renderSixMonthRoadmap();
-  renderWeeklyAndCycle();
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  document.getElementById("btnStartPause").onclick = () => {
-    if (state.isRunning) pauseTimer();
-    else startTimer();
-  };
+function toggleHideWords() {
+  state.hideWordsForTest = !state.hideWordsForTest;
+  renderMissionPanel();
+}
 
-  document.getElementById("btnResetSession").onclick = resetSession;
+function renderRoadmap() {
+  const plan = SIX_MONTH_PLAN[state.month - 1];
+  document.getElementById("monthPhaseSubtitle").textContent = plan.subtitle;
+  document.getElementById("sixMonthProgressBar").style.width = `${(state.month / 6) * 100}%`;
+  document.getElementById("monthDetailBox").innerHTML = `
+    <p><strong>🎯 Meta de vocabulario:</strong> ${plan.vocabGoal}</p>
+    <p><strong>📺 Regla de subtítulos:</strong> ${plan.subtitleRule}</p>
+    <p><strong>🧠 Método del mes:</strong> ${plan.methodNote}</p>
+  `;
+}
 
-  document.getElementById("btnTestAlert").onclick = () => {
-    playAlertTone();
-    const banner = document.getElementById("missionAlertBanner");
-    document.getElementById("missionAlertText").textContent =
-      "Prueba de alerta: así te avisará cuando termine el tiempo de una misión.";
-    banner.classList.remove("hidden");
-  };
-
-  document.getElementById("btnAcknowledgeAlert").onclick = () => {
-    document.getElementById("missionAlertBanner").classList.add("hidden");
-  };
-
-  document.querySelectorAll(".tab-btn").forEach((btn) => {
-    btn.onclick = () => {
-      const targetIdx = Number(btn.dataset.mission);
-      state.activeMission = targetIdx;
-      state.missionSecondsRemaining = MISSIONS[targetIdx].minutes * 60;
-      saveState();
-      renderAll();
-    };
-  });
-
-  document.getElementById("btnPrevMonth").onclick = () => {
-    state.currentMonth = Math.max(1, state.currentMonth - 1);
-    saveState();
-    renderAll();
-  };
-
-  document.getElementById("btnNextMonth").onclick = () => {
-    state.currentMonth = Math.min(6, state.currentMonth + 1);
-    saveState();
-    renderAll();
-  };
-
-  document.getElementById("btnNextCycle").onclick = () => {
-    state.cycleIndex += 1;
-    state.wordBatchIndex += 1;
-    state.drillIndex += 1;
-    state.lastVoiceFeedback = null;
-    state.lastWritingFeedback = null;
-    saveState();
-    renderAll();
-  };
-
-  renderAll();
+// ==========================================
+// 8. EVENTOS E INICIALIZACIÓN
+// ==========================================
+document.getElementById("btnStartPause").addEventListener("click", () => {
+  if (isRunning) {
+    clearInterval(timerInterval);
+    isRunning = false;
+    document.getElementById("btnStartPause").textContent = "▶ Reanudar Hora";
+  } else {
+    isRunning = true;
+    document.getElementById("btnStartPause").textContent = "⏸ Pausar";
+    timerInterval = setInterval(tick, 1000);
+  }
 });
+
+document.getElementById("btnResetSession").addEventListener("click", () => {
+  clearInterval(timerInterval);
+  isRunning = false;
+  state.currentMission = 0;
+  state.missionRemaining = MISSION_DURATIONS[0];
+  state.sessionElapsed = 0;
+  document.getElementById("btnStartPause").textContent = "▶ Iniciar Hora";
+  saveState();
+  updateHUD();
+  renderMissionPanel();
+});
+
+document.getElementById("btnNextDay").addEventListener("click", () => {
+  state.day++;
+  if (state.day > 30) {
+    state.day = 1;
+    if (state.month < 6) state.month++;
+  }
+  state.streak++;
+  state.currentMission = 0;
+  state.missionRemaining = MISSION_DURATIONS[0];
+  state.sessionElapsed = 0;
+  state.hideWordsForTest = false;
+  saveState();
+  updateHUD();
+  renderMissionPanel();
+  renderRoadmap();
+});
+
+document.getElementById("btnPrevMonth").addEventListener("click", () => {
+  if (state.month > 1) {
+    state.month--;
+    saveState();
+    updateHUD();
+    renderMissionPanel();
+    renderRoadmap();
+  }
+});
+
+document.getElementById("btnNextMonth").addEventListener("click", () => {
+  if (state.month < 6) {
+    state.month++;
+    saveState();
+    updateHUD();
+    renderMissionPanel();
+    renderRoadmap();
+  }
+});
+
+document.getElementById("btnAcknowledgeAlert").addEventListener("click", () => {
+  document.getElementById("missionAlertBanner").classList.add("hidden");
+});
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const idx = Number(btn.dataset.mission);
+    state.currentMission = idx;
+    state.missionRemaining = MISSION_DURATIONS[idx];
+    saveState();
+    updateHUD();
+    renderMissionPanel();
+  });
+});
+
+// Arrancar interfaz
+updateHUD();
+renderMissionPanel();
+renderRoadmap();
