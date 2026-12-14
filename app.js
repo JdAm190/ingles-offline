@@ -326,9 +326,10 @@ function getDailyDrills() {
     drills.push(PIMSLEUR_BANK[(globalDay + i) % PIMSLEUR_BANK.length]);
   }
 
-  // Mes 4: añade repaso inverso desde la primera frase del banco
+  // Mes 4: añade repaso inverso desde una frase previa
   if (state.month === 4) {
-    drills.push(PIMSLEUR_BANK[(globalDay - 1) % PIMSLEUR_BANK.length]);
+    const prevIdx = ((globalDay - 1) % PIMSLEUR_BANK.length + PIMSLEUR_BANK.length) % PIMSLEUR_BANK.length;
+    drills.push(PIMSLEUR_BANK[prevIdx]);
   }
   return drills;
 }
@@ -447,6 +448,14 @@ function showAlert(msg) {
 // ==========================================
 // 6. MOTOR DE VOZ Y EVALUADOR DE ESCRITURA
 // ==========================================
+function getEnglishVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  const voices = window.speechSynthesis.getVoices() || [];
+  return voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en-us"))
+    || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en"))
+    || null;
+}
+
 function speakEnglish(text) {
   if (!("speechSynthesis" in window)) {
     alert("Tu navegador no soporta síntesis de voz. Usa Google Chrome.");
@@ -454,9 +463,37 @@ function speakEnglish(text) {
   }
   window.speechSynthesis.cancel();
   const utter = new SpeechSynthesisUtterance(text);
+  const voice = getEnglishVoice();
+  if (voice) utter.voice = voice;
   utter.lang = "en-US";
   utter.rate = state.month >= 5 ? 1.0 : 0.92;
   window.speechSynthesis.speak(utter);
+}
+
+function normalizePhrase(str) {
+  return str
+    .toLowerCase()
+    .replace(/\bi'm\b/g, "i am")
+    .replace(/\bdon't\b/g, "do not")
+    .replace(/\bcan't\b/g, "can not")
+    .replace(/\bwon't\b/g, "will not")
+    .replace(/\bit's\b/g, "it is")
+    .replace(/[?.!,"'()]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function levenshteinDistance(a, b) {
+  const dp = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
+  for (let i = 0; i <= a.length; i++) dp[i][0] = i;
+  for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+    }
+  }
+  return dp[a.length][b.length];
 }
 
 function evaluatePronunciation(targetText) {
@@ -477,11 +514,11 @@ function evaluatePronunciation(targetText) {
 
   recognition.onresult = (event) => {
     const spoken = event.results[0][0].transcript;
-    const cleanTarget = targetText.toLowerCase().replace(/[?.!,']/g, "").trim();
-    const cleanSpoken = spoken.toLowerCase().replace(/[?.!,']/g, "").trim();
+    const cleanTarget = normalizePhrase(targetText);
+    const cleanSpoken = normalizePhrase(spoken);
 
-    const targetWords = cleanTarget.split(" ");
-    const spokenWords = cleanSpoken.split(" ");
+    const targetWords = cleanTarget.split(" ").filter(Boolean);
+    const spokenWords = cleanSpoken.split(" ").filter(Boolean);
     let matches = 0;
 
     const wordComparison = targetWords.map(w => {
@@ -492,7 +529,7 @@ function evaluatePronunciation(targetText) {
       return `<span class="feedback-bad" style="text-decoration: underline;">${w}</span>`;
     }).join(" ");
 
-    const accuracy = Math.round((matches / targetWords.length) * 100);
+    const accuracy = targetWords.length > 0 ? Math.round((matches / targetWords.length) * 100) : 0;
     if (accuracy >= 75) {
       state.xp += 15;
       saveState();
@@ -508,10 +545,17 @@ function evaluatePronunciation(targetText) {
   };
 
   recognition.onerror = (e) => {
-    resultBox.innerHTML = `<span class="feedback-bad">Error de micrófono (${e.error}). Verifica los permisos de micrófono en Chrome.</span>`;
+    const msg = e.error === "no-speech"
+      ? "No detecté voz. Acércate al micrófono y habla con claridad."
+      : `Error de micrófono (${e.error}). Verifica los permisos de micrófono en Chrome.`;
+    resultBox.innerHTML = `<span class="feedback-bad">${msg}</span>`;
   };
 
-  recognition.start();
+  try {
+    recognition.start();
+  } catch (err) {
+    resultBox.innerHTML = `<span class="feedback-warn">Espera un momento y vuelve a presionar el botón de micrófono.</span>`;
+  }
 }
 
 function analyzeWrittenWords() {
@@ -524,14 +568,15 @@ function analyzeWrittenWords() {
     return;
   }
 
-  const normalizedInput = userInput.toLowerCase().replace(/[.,!?;"'()]/g, " ");
+  const normalizedInput = normalizePhrase(userInput);
   const inputTokens = normalizedInput.split(/\s+/).filter(Boolean);
 
   const learned = [];
   const missing = [];
 
   todayWords.forEach(item => {
-    if (inputTokens.includes(item.en.toLowerCase())) {
+    const target = item.en.toLowerCase();
+    if (inputTokens.includes(target) || (target.length >= 3 && normalizedInput.includes(target))) {
       learned.push(item);
     } else {
       missing.push(item);
@@ -540,13 +585,15 @@ function analyzeWrittenWords() {
 
   const targetList = todayWords.map(w => w.en.toLowerCase());
   const nearMisses = [];
+
   inputTokens.forEach(token => {
     if (!targetList.includes(token) && token.length >= 2) {
-      targetList.forEach(target => {
-        if (Math.abs(token.length - target.length) <= 1 && token[0] === target[0]) {
+      for (const target of targetList) {
+        if (target.length >= 2 && levenshteinDistance(token, target) <= 1) {
           nearMisses.push({ typed: token, expected: target });
+          break;
         }
-      });
+      }
     }
   });
 
@@ -569,6 +616,10 @@ function analyzeWrittenWords() {
 // ==========================================
 // 7. RENDERIZADO DE MISIONES Y RUTA DE 6 MESES
 // ==========================================
+function escapeJsString(str) {
+  return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+}
+
 function renderMissionPanel() {
   const panel = document.getElementById("missionPanel");
   const plan = SIX_MONTH_PLAN[state.month - 1];
@@ -578,6 +629,7 @@ function renderMissionPanel() {
     const dayDrills = getDailyDrills();
     const drill = dayDrills[state.drillIndex % dayDrills.length];
     const modeLabel = state.month >= 3 ? "Assimil / Estructuras" : "Pimsleur / Oído y Voz";
+    const safeTarget = escapeJsString(drill.targetEn);
 
     panel.innerHTML = `
       <h2>🎧 Misión 1: ${modeLabel} (20 min) — Día Global ${globalDay}</h2>
@@ -587,8 +639,8 @@ function renderMissionPanel() {
         <h3 style="margin: 8px 0;">🇪🇸 "${drill.promptEs}"</h3>
         <p style="font-size: 1.15rem; color: var(--accent); margin-bottom: 12px;">🇺🇸 <strong>${drill.targetEn}</strong></p>
         <div class="hud-controls" style="justify-content: flex-start;">
-          <button class="btn btn-primary" onclick="speakEnglish('${drill.targetEn.replace(/'/g, "\\'")}')">🔊 Escuchar Audio</button>
-          <button class="btn btn-accent" onclick="evaluatePronunciation('${drill.targetEn.replace(/'/g, "\\'")}')">🎙️ Hablar y Calificarme</button>
+          <button class="btn btn-primary" onclick="speakEnglish('${safeTarget}')">🔊 Escuchar Audio</button>
+          <button class="btn btn-accent" onclick="evaluatePronunciation('${safeTarget}')">🎙️ Hablar y Calificarme</button>
           <button class="btn btn-ghost" onclick="nextDrill()">Siguiente Frase →</button>
         </div>
         <div id="speechFeedback" class="checklist-box" style="background: var(--bg); margin-top: 14px;">
@@ -653,12 +705,13 @@ function renderMissionPanel() {
           <div class="word-chip">
             <strong>${w.en}</strong> = ${w.es}<br/>
             <span class="muted" style="font-size:0.78rem;">Ej: "${w.ex}"</span>
-            <button class="btn btn-sm btn-ghost" style="margin-left:6px;" onclick="speakEnglish('${w.en}')">🔊</button>
+            <button class="btn btn-sm btn-ghost" style="margin-left:6px;" onclick="speakEnglish('${escapeJsString(w.en)}')">🔊</button>
           </div>
         `).join("");
 
+    const dictationText = escapeJsString(todayWords.map(w => w.ex).join(" "));
     const dictationHint = state.month >= 5
-      ? `<button class="btn btn-sm btn-primary" onclick="speakEnglish('${todayWords.map(w => w.ex).join(" ")}')">🎧 Escuchar Dictado del Día</button>`
+      ? `<button class="btn btn-sm btn-primary" onclick="speakEnglish('${dictationText}')">🎧 Escuchar Dictado del Día</button>`
       : "";
 
     panel.innerHTML = `
@@ -696,6 +749,7 @@ function nextDrill() {
 
 function toggleHideWords() {
   state.hideWordsForTest = !state.hideWordsForTest;
+  saveState();
   renderMissionPanel();
 }
 
@@ -764,6 +818,8 @@ document.getElementById("btnPrevMonth").addEventListener("click", () => {
   if (state.month > 1) {
     state.month--;
     state.day = 1;
+    state.drillIndex = 0;
+    state.hideWordsForTest = false;
     saveState();
     updateHUD();
     renderMissionPanel();
@@ -775,6 +831,8 @@ document.getElementById("btnNextMonth").addEventListener("click", () => {
   if (state.month < 6) {
     state.month++;
     state.day = 1;
+    state.drillIndex = 0;
+    state.hideWordsForTest = false;
     saveState();
     updateHUD();
     renderMissionPanel();
@@ -796,6 +854,10 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
     renderMissionPanel();
   });
 });
+
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.getVoices();
+}
 
 updateHUD();
 renderMissionPanel();
