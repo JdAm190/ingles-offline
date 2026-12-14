@@ -1,10 +1,26 @@
 {
-  "name": "Inglés sin Frustración",
-  "short_name": "Inglés Offline",
+  "name": "Misiones de Inglés — Entrenador Autónomo 6 Meses",
+  "short_name": "Inglés 6M",
+  "description": "Aplicación de misiones diarias de 1 hora durante 6 meses: oído y voz, música, videos por nivel y editor evaluador.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
-  "description": "Entrenamiento de inglés offline por bloques de 30 o 60 minutos."
+  "orientation": "portrait-primary",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }
