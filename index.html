@@ -8,12 +8,11 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- HUD Superior Fijo -->
   <header class="sticky-hud" id="stickyHud">
     <div class="hud-top">
       <div class="hud-brand">
-        <span class="badge-online" id="hudPhaseBadge">FASE 1 • CIMIENTOS Y OÍDO</span>
-        <strong id="hudMissionName">Misión 1: Oído y Voz (Pimsleur)</strong>
+        <span class="badge-online" id="hudPhaseBadge">1ERA FASE • MESES 1–2</span>
+        <strong id="hudMissionName">Misión 1: Pimsleur (Oído y Voz)</strong>
       </div>
       <div class="hud-stats">
         <span class="pill" id="hudMonthBadge">🗓️ Mes 1 de 6</span>
@@ -51,22 +50,19 @@
   </header>
 
   <main class="container">
-    <!-- Pestañas de las 4 Misiones de la Hora -->
     <nav class="mission-tabs" aria-label="Misiones de la hora">
-      <button class="tab-btn active" data-mission="0">1. Oído y Voz (20m)</button>
+      <button class="tab-btn active" data-mission="0">1. Pimsleur / Assimil (20m)</button>
       <button class="tab-btn" data-mission="1">2. Música y Letra (15m)</button>
-      <button class="tab-btn" data-mission="2">3. Video / Serie (15m)</button>
-      <button class="tab-btn" data-mission="3">4. Vocabulario y Editor (10m)</button>
+      <button class="tab-btn" data-mission="2">3. Películas / Videos (15m)</button>
+      <button class="tab-btn" data-mission="3">4. Palabras / Glossika (10m)</button>
     </nav>
 
-    <!-- Área Dinámica de la Misión Activa -->
     <section class="card mission-panel" id="missionPanel"></section>
 
-    <!-- Hoja de Ruta de 6 Meses -->
     <section class="card" id="sixMonthRoadmapCard">
       <div class="cycle-row">
         <div>
-          <h2>Ruta Autónoma de 6 Meses (180 Días)</h2>
+          <h2>Plan de 6 Meses (3 Fases de 2 Meses)</h2>
           <p class="muted" id="monthPhaseSubtitle"></p>
         </div>
         <div class="hud-controls">
