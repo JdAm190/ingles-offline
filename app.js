@@ -59,7 +59,7 @@ const SIX_MONTH_PLAN = [
 ];
 
 // ==========================================
-// 2. BANCO DE 100 PALABRAS + EXPANSIÓN
+// 2. BANCO AUTÓNOMO DE PALABRAS, FRASES Y MEDIOS
 // ==========================================
 const TOP_100_WORDS = [
   { en: "the", es: "el / la / los / las", ex: "The book is on the table." },
@@ -234,7 +234,6 @@ const PIMSLEUR_BANK = [
   { promptEs: "Muchas gracias por su ayuda.", targetEn: "Thank you very much for your help." }
 ];
 
-// Banco base de expresiones Glossika (se combinan de forma única en cada uno de los 25 ítems diarios)
 const GLOSSIKA_BASE_EXPRESSIONS = [
   { en: "I have been trying to reach you all morning.", es: "He estado intentando comunicarte toda la mañana." },
   { en: "Could you explain that again in simpler words?", es: "¿Podrías explicar eso de nuevo con palabras más sencillas?" },
@@ -261,7 +260,6 @@ const GLOSSIKA_TIME_TAILS = [
   { en: "with confidence.", es: "con confianza." }
 ];
 
-// Canciones con letra más extensa y traducción al español para seguir el significado
 const SONGS_PLAYLIST = [
   {
     title: "Count On Me — Bruno Mars",
@@ -333,7 +331,7 @@ const SHORT_VIDEOS = [
 ];
 
 // ==========================================
-// 3. GENERADOR DE LOS 180 DÍAS (3 FASES)
+// 3. GENERADOR AUTÓNOMO DE LOS 180 DÍAS
 // ==========================================
 function getGlobalDay() {
   return (state.month - 1) * 30 + state.day;
@@ -342,7 +340,6 @@ function getGlobalDay() {
 function getDailyWords() {
   const globalDay = getGlobalDay();
 
-  // 1era fase (meses 1-2): foco en las 100 palabras más comunes (4/día en días 1..25, repaso en 26..30 y mes 2)
   if (state.month === 1 && state.day <= 25) {
     const startIdx = (state.day - 1) * 4;
     return TOP_100_WORDS.slice(startIdx, startIdx + 4);
@@ -357,7 +354,6 @@ function getDailyWords() {
     return words;
   }
 
-  // Fases 2 y 3 (meses 3-6): combina palabras de 100, 500 y expansión hacia 1,000
   const combined = [...TOP_100_WORDS, ...EXTRA_VOCAB_POOL];
   const baseIdx = (globalDay * 4) % combined.length;
   const words = [];
@@ -380,7 +376,6 @@ function getDailyDrills() {
   return drills;
 }
 
-// Genera 25 expresiones diarias distintas para el día actual
 function getDailyGlossikaSet() {
   const globalDay = getGlobalDay();
   const set25 = [];
@@ -448,7 +443,6 @@ if (typeof state.glossikaIndex !== "number") {
 
 let timerInterval = null;
 let isRunning = false;
-let localAudioUrl = null;
 
 function saveState() {
   localStorage.setItem("ingles6m_autonomo_v1", JSON.stringify(state));
@@ -686,19 +680,6 @@ function evaluatePronunciation(targetText) {
   }
 }
 
-function handleLocalAudioFile(inputEl) {
-  const file = inputEl.files && inputEl.files[0];
-  if (!file) return;
-  if (localAudioUrl) URL.revokeObjectURL(localAudioUrl);
-  localAudioUrl = URL.createObjectURL(file);
-  const player = document.getElementById("localRarAudioPlayer");
-  if (player) {
-    player.src = localAudioUrl;
-    player.classList.remove("hidden");
-    player.play().catch(() => {});
-  }
-}
-
 function analyzeWrittenWords() {
   const userInput = document.getElementById("userEditorInput").value;
   const analysisBox = document.getElementById("editorAnalysisResult");
@@ -810,11 +791,6 @@ function renderMissionPanel() {
         <div id="speechFeedback" class="checklist-box" style="background: var(--bg); margin-top: 14px;">
           Presiona <strong>🔊 Escuchar Audio</strong> y luego <strong>🎙️ Hablar y Calificarme</strong>.
         </div>
-        <div class="checklist-box" style="background: var(--bg); margin-top: 14px;">
-          <label class="clock-label" for="rarAudioInput">📁 Cargar audio extraído de tu .rar (Pimsleur / Assimil MP3):</label>
-          <input id="rarAudioInput" type="file" accept="audio/*" onchange="handleLocalAudioFile(this)" style="margin-top:6px; color: var(--muted);" />
-          <audio id="localRarAudioPlayer" controls class="hidden" style="width:100%; margin-top:10px;"></audio>
-        </div>
       </div>
     `;
   } else if (state.currentMission === 1) {
@@ -845,7 +821,6 @@ function renderMissionPanel() {
     `;
   } else if (state.currentMission === 2) {
     const vid = SHORT_VIDEOS[(globalDay - 1) % SHORT_VIDEOS.length];
-    // 1era fase (Meses 1-2): Español | 2da fase (Meses 3-4): Inglés | 3era fase (Meses 5-6): Sin subtítulos
     let subParams = "cc_load_policy=1&cc_lang_pref=es&cc_lang=es&hl=es";
     if (state.month === 3 || state.month === 4) {
       subParams = "cc_load_policy=1&cc_lang_pref=en&cc_lang=en&hl=en";
