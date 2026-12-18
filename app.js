@@ -1,59 +1,65 @@
 // ==========================================
-// 1. CONFIGURACIÓN DEL PLAN DE 6 MESES
+// 1. CONFIGURACIÓN DE LAS 3 FASES (6 MESES)
 // ==========================================
 const SIX_MONTH_PLAN = [
   {
     month: 1,
-    phase: "FASE 1 • Cimientos y Oído",
-    subtitle: "Mes 1: Primeras 100 palabras más comunes + Pimsleur básico + Videos con subtítulos en ESPAÑOL.",
-    subtitleRule: "Subtítulos: ESPAÑOL (asocia significado escuchando el inglés).",
-    vocabGoal: "100 palabras más comunes (4 nuevas/día en los primeros 25 días + repaso).",
-    methodNote: "Repite en voz alta en Misión 1 y verifica tu pronunciación con el micrófono."
+    phaseNumber: 1,
+    phase: "1ERA FASE (MES 1 DE 2) • PIMSLEUR + SUBTÍTULOS ESPAÑOL + 100 PALABRAS",
+    subtitle: "Mes 1: Pimsleur + series/películas/videos con subtítulos en ESPAÑOL + música + 100 palabras más comunes.",
+    subtitleRule: "Subtítulos en ESPAÑOL (1era fase: meses 1 y 2). Si el reproductor no muestra subtítulos de inmediato, haz clic en el ícono [CC] dentro del video y selecciona Español.",
+    vocabGoal: "100 palabras más comunes (4 nuevas/día en 25 días + repaso).",
+    methodNote: "Repite en voz alta cada frase de Pimsleur, sigue la letra completa con traducción en español y memoriza las 100 palabras."
   },
   {
     month: 2,
-    phase: "FASE 1 • Consolidación Auditiva",
-    subtitle: "Mes 2: Hasta 250 palabras + Diálogos cotidianos Pimsleur + Videos con subtítulos en ESPAÑOL.",
-    subtitleRule: "Subtítulos: ESPAÑOL, concentrándote en el ritmo natural del idioma.",
-    vocabGoal: "250 palabras acumuladas + expresiones de uso diario.",
-    methodNote: "Canta y sigue la letra en la Misión 2 para entrenar entonación."
+    phaseNumber: 1,
+    phase: "1ERA FASE (MES 2 DE 2) • PIMSLEUR + SUBTÍTULOS ESPAÑOL + 100 PALABRAS",
+    subtitle: "Mes 2: Cierra la 1era fase combinando Pimsleur, música, videos con subtítulos en ESPAÑOL y dominio de las 100 palabras.",
+    subtitleRule: "Subtítulos en ESPAÑOL (1era fase: meses 1 y 2). Activa [CC] en el video si lo requiere.",
+    vocabGoal: "Consolidación de las 100 palabras más comunes (y avance hacia 250 palabras).",
+    methodNote: "Mantén Pimsleur en voz alta, canta siguiendo la letra completa en inglés con español y repasa las 100 palabras."
   },
   {
     month: 3,
-    phase: "FASE 2 • Transición Assimil",
-    subtitle: "Mes 3: Hasta 500 palabras + Estructuras tipo Assimil + Videos con subtítulos en INGLÉS.",
-    subtitleRule: "Subtítulos: INGLÉS (comienza a pensar y leer directo en inglés).",
-    vocabGoal: "500 palabras acumuladas + construcción de oraciones.",
-    methodNote: "Practica frases completas en contexto tanto al hablar como al escribir."
+    phaseNumber: 2,
+    phase: "2DA FASE (MES 3 DE 2) • PIMSLEUR + ASSIMIL + SUBTÍTULOS INGLÉS + 500 PALABRAS",
+    subtitle: "Mes 3: Sigue con Pimsleur + libro Assimil (1 a 2 lecciones/día) + música + videos con subtítulos en INGLÉS.",
+    subtitleRule: "Subtítulos en INGLÉS (2da fase: meses 3 y 4). Cambia [CC] a Inglés en el reproductor.",
+    vocabGoal: "Meta 500 palabras más comunes + 1 a 2 lecciones diarias de Assimil.",
+    methodNote: "Combina Pimsleur con 1–2 lecciones de Assimil al día y mira series/películas con subtítulos en inglés."
   },
   {
     month: 4,
-    phase: "FASE 2 • Retención Espaciada",
-    subtitle: "Mes 4: Hasta 750 palabras + Repaso inverso Assimil + Videos con subtítulos en INGLÉS.",
-    subtitleRule: "Subtítulos: INGLÉS + Anota expresiones repetidas en el editor.",
-    vocabGoal: "750 palabras acumuladas + verbos y conectores clave.",
-    methodNote: "Combina la frase del día con repasos acumulados de etapas anteriores."
+    phaseNumber: 2,
+    phase: "2DA FASE (MES 4 DE 2) • PIMSLEUR + ASSIMIL + SUBTÍTULOS INGLÉS + 500 PALABRAS",
+    subtitle: "Mes 4: Cierra la 2da fase con Pimsleur, 1–2 lecciones de Assimil (con repaso), música y subtítulos en INGLÉS.",
+    subtitleRule: "Subtítulos en INGLÉS (2da fase: meses 3 y 4). En Assimil, repasa lecciones anteriores al avanzar.",
+    vocabGoal: "Consolidar las 500 palabras más comunes y el ritmo de Assimil.",
+    methodNote: "Haz 1–2 lecciones de Assimil al día, sigue con Pimsleur y música, y observa expresiones en subtítulos en inglés."
   },
   {
     month: 5,
-    phase: "FASE 3 • Oído Puro y Dictado Glossika",
-    subtitle: "Mes 5: Hasta 1,000 palabras + Dictado tipo Glossika + Videos SIN SUBTÍTULOS.",
-    subtitleRule: "Subtítulos: DESACTIVADOS (entrenamiento auditivo puro).",
-    vocabGoal: "1,000 palabras acumuladas + dictado y traducción.",
-    methodNote: "Escucha el audio en Misión 4 y escribe exactamente lo que oyes antes de analizar."
+    phaseNumber: 3,
+    phase: "3ERA FASE (MES 5 DE 2) • GLOSSIKA + SIN SUBTÍTULOS + ASSIMIL + 1,000 PALABRAS",
+    subtitle: "Mes 5: Glossika (20–25 expresiones/día: escuchar, escribir en inglés, traducir y comparar) + películas SIN SUBTÍTULOS + Assimil + música + 1,000 palabras.",
+    subtitleRule: "SIN NINGÚN TIPO DE SUBTÍTULOS en películas/videos (3era fase: meses 5 y 6). Entrena el oído puro.",
+    vocabGoal: "Meta 1,000 palabras (tras dominar las 100 y 500) + 20–25 expresiones diarias tipo Glossika.",
+    methodNote: "Escucha la expresión, escríbela en inglés, tradúcela al español, revisa la versión exacta y practica conversación con nativos."
   },
   {
     month: 6,
-    phase: "FASE 4 • Fluidez y Producción Real",
-    subtitle: "Mes 6: +1,200 palabras + Producción libre oral y escrita + Videos SIN SUBTÍTULOS.",
-    subtitleRule: "Subtítulos: DESACTIVADOS (inmersión cercana al uso real).",
-    vocabGoal: "+1,200 palabras activas y redacción autónoma.",
-    methodNote: "Redacta ideas completas en el editor y valida tu dominio diario."
+    phaseNumber: 3,
+    phase: "3ERA FASE (MES 6 DE 2) • GLOSSIKA + SIN SUBTÍTULOS + CONVERSACIÓN NATIVA + 1,000 PALABRAS",
+    subtitle: "Mes 6: Cierra los 6 meses con Glossika (20–25 expresiones/día), películas SIN SUBTÍTULOS, Assimil, música, 1,000 palabras y conversación con nativos.",
+    subtitleRule: "SIN NINGÚN TIPO DE SUBTÍTULOS en películas/videos (3era fase: meses 5 y 6).",
+    vocabGoal: "Consolidar las 1,000 palabras y fluidez práctica en 20–25 expresiones diarias.",
+    methodNote: "Haz 20–25 expresiones de Glossika al día, ve películas sin subtítulos y busca intercambio conversacional con hablantes nativos de inglés."
   }
 ];
 
 // ==========================================
-// 2. BANCO BASE DE 100 PALABRAS + EXPANSIÓN 6 MESES
+// 2. BANCO DE 100 PALABRAS + EXPANSIÓN
 // ==========================================
 const TOP_100_WORDS = [
   { en: "the", es: "el / la / los / las", ex: "The book is on the table." },
@@ -228,6 +234,18 @@ const PIMSLEUR_BANK = [
   { promptEs: "Muchas gracias por su ayuda.", targetEn: "Thank you very much for your help." }
 ];
 
+const GLOSSIKA_EXPRESSIONS = [
+  { en: "I have been trying to reach you all morning.", es: "He estado intentando comunicarte toda la mañana." },
+  { en: "Could you explain that again in simpler words?", es: "¿Podrías explicar eso de nuevo con palabras más sencillas?" },
+  { en: "It takes time to build a real habit.", es: "Toma tiempo construir un hábito real." },
+  { en: "What do you usually do after work?", es: "¿Qué sueles hacer después del trabajo?" },
+  { en: "I did not catch the last part of what you said.", es: "No alcancé a captar la última parte de lo que dijiste." },
+  { en: "Let us practice speaking every single day.", es: "Practiquemos hablar todos los días sin falta." },
+  { en: "Do you know where I can find a good coffee shop?", es: "¿Sabes dónde puedo encontrar una buena cafetería?" },
+  { en: "I am getting used to listening without subtitles.", es: "Me estoy acostumbrando a escuchar sin subtítulos." }
+];
+
+// Canciones con letra más extensa y traducción al español para seguir el significado
 const SONGS_PLAYLIST = [
   {
     title: "Count On Me — Bruno Mars",
@@ -235,8 +253,15 @@ const SONGS_PLAYLIST = [
     lyrics: [
       { en: "If you ever find yourself stuck in the middle of the sea", es: "Si alguna vez te encuentras atrapado en medio del mar" },
       { en: "I'll sail the world to find you", es: "Navegaré el mundo para encontrarte" },
+      { en: "If you ever find yourself lost in the dark and you can't see", es: "Si alguna vez te encuentras perdido en la oscuridad y no puedes ver" },
+      { en: "I'll be the light to guide you", es: "Seré la luz para guiarte" },
+      { en: "Find out what we're made of", es: "Descubre de qué estamos hechos" },
+      { en: "When we are called to help our friends in need", es: "Cuando nos llaman para ayudar a nuestros amigos en apuros" },
       { en: "You can count on me like one, two, three", es: "Puedes contar conmigo como uno, dos, tres" },
-      { en: "I'll be there and I know when I need it", es: "Estaré ahí y sé que cuando lo necesite" }
+      { en: "I'll be there", es: "Estaré ahí" },
+      { en: "And I know when I need it, I can count on you like four, three, two", es: "Y sé que cuando lo necesite, puedo contar contigo como cuatro, tres, dos" },
+      { en: "And you'll be there", es: "Y tú estarás ahí" },
+      { en: "'Cause that's what friends are supposed to do, oh yeah", es: "Porque para eso están los amigos, oh sí" }
     ]
   },
   {
@@ -245,8 +270,14 @@ const SONGS_PLAYLIST = [
     lyrics: [
       { en: "I'm sitting here in the boring room", es: "Estoy sentado aquí en la habitación aburrida" },
       { en: "It's just another rainy Sunday afternoon", es: "Es solo otra tarde lluviosa de domingo" },
-      { en: "I'm wasting my time, I got nothing to do", es: "Estoy perdiendo mi tiempo, no tengo nada que hacer" },
-      { en: "I'm driving around in my car", es: "Estoy conduciendo por ahí en mi auto" }
+      { en: "I'm wasting my time, I got nothing to do", es: "Estoy perdiendo el tiempo, no tengo nada que hacer" },
+      { en: "I'm hanging around, I'm waiting for you", es: "Estoy dando vueltas por aquí, te estoy esperando" },
+      { en: "But nothing ever happens and I wonder", es: "Pero nunca pasa nada y me pregunto" },
+      { en: "I'm driving around in my car", es: "Estoy conduciendo por ahí en mi auto" },
+      { en: "I'm driving too fast, I'm driving too far", es: "Estoy yendo demasiado rápido, estoy yendo demasiado lejos" },
+      { en: "I'd like to change my point of view", es: "Me gustaría cambiar mi punto de vista" },
+      { en: "I feel so lonely, I'm waiting for you", es: "Me siento tan solo, te estoy esperando" },
+      { en: "But nothing ever happens and I wonder", es: "Pero nunca pasa nada y me pregunto" }
     ]
   },
   {
@@ -255,16 +286,14 @@ const SONGS_PLAYLIST = [
     lyrics: [
       { en: "When the night has come and the land is dark", es: "Cuando la noche ha llegado y la tierra está oscura" },
       { en: "And the moon is the only light we'll see", es: "Y la luna es la única luz que veremos" },
-      { en: "No, I won't be afraid, just as long as you stand by me", es: "No, no tendré miedo, siempre y cuando estés junto a mí" }
-    ]
-  },
-  {
-    title: "Someone Like You — Adele",
-    youtubeId: "hLQl3WQQoYQ",
-    lyrics: [
-      { en: "Never mind, I'll find someone like you", es: "No importa, encontraré a alguien como tú" },
-      { en: "I wish nothing but the best for you, too", es: "Te deseo nada más que lo mejor también" },
-      { en: "Don't forget me, I beg, I remember you said", es: "No me olvides, te lo ruego, recuerdo que dijiste" }
+      { en: "No, I won't be afraid, no, I won't be afraid", es: "No, no tendré miedo, no, no tendré miedo" },
+      { en: "Just as long as you stand, stand by me", es: "Siempre y cuando estés, estés junto a mí" },
+      { en: "So darling, darling, stand by me, oh stand by me", es: "Así que cariño, cariño, quédate junto a mí, oh quédate a mi lado" },
+      { en: "Oh stand now, stand by me, stand by me", es: "Oh quédate ahora, quédate a mi lado, quédate a mi lado" },
+      { en: "If the sky that we look upon should tumble and fall", es: "Si el cielo que miramos llegara a derrumbarse y caer" },
+      { en: "Or the mountain should crumble to the sea", es: "O la montaña se desmoronara hacia el mar" },
+      { en: "I won't cry, I won't cry, no, I won't shed a tear", es: "No lloraré, no lloraré, no derramaré ni una lágrima" },
+      { en: "Just as long as you stand, stand by me", es: "Siempre y cuando estés, estés junto a mí" }
     ]
   }
 ];
@@ -273,22 +302,22 @@ const SHORT_VIDEOS = [
   {
     title: "Conversación Cotidiana en Inglés (Situaciones Reales)",
     youtubeId: "henIVlCPVIY",
-    tip: "Escucha cómo se enlazan las palabras y anota expresiones útiles."
+    tip: "Sigue el hilo de la conversación y relaciona cada frase con su significado."
   },
   {
     title: "Historias Cortas en Inglés para Entrenar el Oído",
     youtubeId: "t2z_y1H3fE8",
-    tip: "Sigue la idea principal de cada escena sin detenerte en cada palabra."
+    tip: "Observa cómo se expresan las ideas en situaciones reales."
   },
   {
     title: "Diálogos Prácticos para Viajes y Trabajo",
     youtubeId: "7S5TDrAWQSA",
-    tip: "Repite en voz baja las preguntas clave que escuchas."
+    tip: "Escucha las preguntas y respuestas clave de cada escena."
   }
 ];
 
 // ==========================================
-// 3. GENERADOR AUTÓNOMO DE LOS 180 DÍAS (6 MESES)
+// 3. GENERADOR DE LOS 180 DÍAS (3 FASES)
 // ==========================================
 function getGlobalDay() {
   return (state.month - 1) * 30 + state.day;
@@ -297,20 +326,23 @@ function getGlobalDay() {
 function getDailyWords() {
   const globalDay = getGlobalDay();
 
-  // Mes 1, días 1..25: 4 palabras nuevas por día = 100 palabras
+  // 1era fase (meses 1-2): foco en las 100 palabras más comunes (4/día en días 1..25, repaso en 26..30 y mes 2)
   if (state.month === 1 && state.day <= 25) {
     const startIdx = (state.day - 1) * 4;
     return TOP_100_WORDS.slice(startIdx, startIdx + 4);
   }
 
-  // Mes 1, días 26..30: repaso acumulativo de las 100 palabras (6 por día)
-  if (state.month === 1) {
-    const startIdx = ((state.day - 26) * 16) % TOP_100_WORDS.length;
-    return TOP_100_WORDS.slice(startIdx, startIdx + 6);
+  if (state.month <= 2) {
+    const startIdx = (globalDay * 4) % TOP_100_WORDS.length;
+    const words = [];
+    for (let i = 0; i < 4; i++) {
+      words.push(TOP_100_WORDS[(startIdx + i) % TOP_100_WORDS.length]);
+    }
+    return words;
   }
 
-  // Meses 2 a 6: combina palabras de EXTRA_VOCAB_POOL y TOP_100_WORDS
-  const combined = [...EXTRA_VOCAB_POOL, ...TOP_100_WORDS];
+  // Fases 2 y 3 (meses 3-6): combina palabras de 100, 500 y expansión hacia 1,000
+  const combined = [...TOP_100_WORDS, ...EXTRA_VOCAB_POOL];
   const baseIdx = (globalDay * 4) % combined.length;
   const words = [];
   for (let i = 0; i < 4; i++) {
@@ -325,8 +357,6 @@ function getDailyDrills() {
   for (let i = 0; i < 4; i++) {
     drills.push(PIMSLEUR_BANK[(globalDay + i) % PIMSLEUR_BANK.length]);
   }
-
-  // Mes 4: añade repaso inverso desde una frase previa
   if (state.month === 4) {
     const prevIdx = ((globalDay - 1) % PIMSLEUR_BANK.length + PIMSLEUR_BANK.length) % PIMSLEUR_BANK.length;
     drills.push(PIMSLEUR_BANK[prevIdx]);
@@ -334,23 +364,28 @@ function getDailyDrills() {
   return drills;
 }
 
+function getGlossikaExpression() {
+  const globalDay = getGlobalDay();
+  return GLOSSIKA_EXPRESSIONS[(globalDay - 1) % GLOSSIKA_EXPRESSIONS.length];
+}
+
 function getEstimatedWordCount() {
   const globalDay = getGlobalDay();
-  if (state.month === 1) {
-    return Math.min(100, state.day * 4);
-  }
-  return Math.min(1350, 100 + (globalDay - 30) * 8);
+  if (state.month === 1) return Math.min(100, state.day * 4);
+  if (state.month === 2) return Math.min(250, 100 + state.day * 5);
+  if (state.month <= 4) return Math.min(500, 250 + (globalDay - 60) * 4);
+  return Math.min(1000, 500 + (globalDay - 120) * 8);
 }
 
 // ==========================================
-// 4. ESTADO Y PERSISTENCIA LOCAL
+// 4. ESTADO Y PERSISTENCIA
 // ==========================================
 const MISSION_DURATIONS = [20 * 60, 15 * 60, 15 * 60, 10 * 60];
 const MISSION_NAMES = [
-  "Misión 1: Oído y Voz (Pimsleur)",
+  "Misión 1: Pimsleur / Assimil (Oído y Voz)",
   "Misión 2: Música y Letra",
-  "Misión 3: Video / Serie por Nivel",
-  "Misión 4: Vocabulario y Editor Evaluador"
+  "Misión 3: Películas / Videos",
+  "Misión 4: Vocabulario / Glossika y Editor"
 ];
 
 let state = JSON.parse(localStorage.getItem("ingles6m_autonomo_v1")) || {
@@ -367,14 +402,60 @@ let state = JSON.parse(localStorage.getItem("ingles6m_autonomo_v1")) || {
 
 let timerInterval = null;
 let isRunning = false;
+let localAudioUrl = null;
 
 function saveState() {
   localStorage.setItem("ingles6m_autonomo_v1", JSON.stringify(state));
 }
 
 // ==========================================
-// 5. CRONÓMETRO AUTOMÁTICO ENCADENADO
+// 5. VOZ GUÍA EN ESPAÑOL Y CRONÓMETRO
 // ==========================================
+function getSpanishVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  const voices = window.speechSynthesis.getVoices() || [];
+  return voices.find(v => v.lang && v.lang.toLowerCase().startsWith("es")) || null;
+}
+
+function speakSpanishGuide(text) {
+  if (!("speechSynthesis" in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    const esVoice = getSpanishVoice();
+    if (esVoice) utter.voice = esVoice;
+    utter.lang = "es-ES";
+    utter.rate = 1.0;
+    window.speechSynthesis.speak(utter);
+  } catch (e) {}
+}
+
+function announceMissionStart() {
+  if (state.currentMission === 0) {
+    if (state.month >= 3) {
+      speakSpanishGuide("Misión uno iniciada. Escucha, repasa tu lección y luego repite en voz alta la siguiente frase.");
+    } else {
+      speakSpanishGuide("Misión uno iniciada. Escucha y luego repite en voz alta la siguiente frase.");
+    }
+  } else if (state.currentMission === 1) {
+    speakSpanishGuide("Misión dos iniciada. Escucha la canción y sigue la letra para educar tu oído.");
+  } else if (state.currentMission === 2) {
+    if (state.month <= 2) {
+      speakSpanishGuide("Misión tres iniciada. Mira el video con subtítulos en español.");
+    } else if (state.month <= 4) {
+      speakSpanishGuide("Misión tres iniciada. Mira el video con subtítulos en inglés.");
+    } else {
+      speakSpanishGuide("Misión tres iniciada. Mira el video sin subtítulos para entrenar tu oído.");
+    }
+  } else {
+    if (state.month >= 5) {
+      speakSpanishGuide("Misión cuatro iniciada. Escucha, escribe en inglés, traduce al español y usa el botón analizar.");
+    } else {
+      speakSpanishGuide("Misión cuatro iniciada. Memoriza las palabras, escríbelas en el editor y presiona analizar.");
+    }
+  }
+}
+
 function formatTime(sec) {
   const m = Math.floor(sec / 60).toString().padStart(2, "0");
   const s = (sec % 60).toString().padStart(2, "0");
@@ -427,6 +508,7 @@ function tick() {
       state.missionRemaining = MISSION_DURATIONS[state.currentMission];
       showAlert(`¡Misión completada (+50 XP)! Avanzando automáticamente a ${MISSION_NAMES[state.currentMission]}`);
       renderMissionPanel();
+      announceMissionStart();
     } else {
       clearInterval(timerInterval);
       isRunning = false;
@@ -446,7 +528,7 @@ function showAlert(msg) {
 }
 
 // ==========================================
-// 6. MOTOR DE VOZ Y EVALUADOR DE ESCRITURA
+// 6. VOZ EN INGLÉS, MICRÓFONO Y EVALUADOR
 // ==========================================
 function getEnglishVoice() {
   if (!("speechSynthesis" in window)) return null;
@@ -558,13 +640,26 @@ function evaluatePronunciation(targetText) {
   }
 }
 
+function handleLocalAudioFile(inputEl) {
+  const file = inputEl.files && inputEl.files[0];
+  if (!file) return;
+  if (localAudioUrl) URL.revokeObjectURL(localAudioUrl);
+  localAudioUrl = URL.createObjectURL(file);
+  const player = document.getElementById("localRarAudioPlayer");
+  if (player) {
+    player.src = localAudioUrl;
+    player.classList.remove("hidden");
+    player.play().catch(() => {});
+  }
+}
+
 function analyzeWrittenWords() {
   const userInput = document.getElementById("userEditorInput").value;
   const analysisBox = document.getElementById("editorAnalysisResult");
   const todayWords = getDailyWords();
 
   if (!userInput.trim()) {
-    analysisBox.innerHTML = `<p class="feedback-warn">⚠️ Escribe primero las palabras o frases que recuerdas antes de analizar.</p>`;
+    analysisBox.innerHTML = `<p class="feedback-warn">⚠️ Escribe primero lo que recuerdas o escuchaste antes de presionar Analizar.</p>`;
     return;
   }
 
@@ -597,6 +692,22 @@ function analyzeWrittenWords() {
     }
   });
 
+  let glossikaNote = "";
+  if (state.month >= 5) {
+    const expr = getGlossikaExpression();
+    const exprClean = normalizePhrase(expr.en);
+    const exprWords = exprClean.split(" ");
+    const hitCount = exprWords.filter(w => inputTokens.includes(w)).length;
+    const exprPct = Math.round((hitCount / exprWords.length) * 100);
+    glossikaNote = `
+      <div class="checklist-box" style="background: var(--card-alt); margin-top: 10px;">
+        <strong>🎧 Comparación Glossika (${exprPct}% de palabras de la expresión):</strong>
+        <p style="margin-top:4px;">🇺🇸 Expresión exacta: <strong>${expr.en}</strong></p>
+        <p>🇪🇸 Traducción exacta: <strong>${expr.es}</strong></p>
+      </div>
+    `;
+  }
+
   const score = Math.round((learned.length / todayWords.length) * 100);
   if (score === 100) {
     state.xp += 30;
@@ -605,16 +716,17 @@ function analyzeWrittenWords() {
   }
 
   analysisBox.innerHTML = `
-    <h4>📊 Diagnóstico del Editor (${score}% de precisión)</h4>
-    <p class="feedback-ok">✅ Recordadas (${learned.length}/${todayWords.length}): ${learned.map(w => `<strong>${w.en}</strong> (${w.es})`).join(", ") || "Ninguna aún"}</p>
-    <p class="feedback-bad">❌ Pendientes por recordar: ${missing.map(w => `<strong>${w.en}</strong> (${w.es})`).join(", ") || "¡Completaste todas las de hoy!"}</p>
-    ${nearMisses.length > 0 ? `<p class="feedback-warn">✏️ Posible error ortográfico: escribiste <em>"${nearMisses[0].typed}"</em>, revisa si querías escribir <strong>"${nearMisses[0].expected}"</strong>.</p>` : ""}
-    <p class="muted" style="margin-top:8px;">💡 Oculta las palabras arriba, borra el cuadro y vuelve a intentar hasta alcanzar el 100%.</p>
+    <h4>📊 Diagnóstico del Editor (${score}% de palabras clave del día)</h4>
+    <p class="feedback-ok">✅ Identificadas (${learned.length}/${todayWords.length}): ${learned.map(w => `<strong>${w.en}</strong> (${w.es})`).join(", ") || "Ninguna aún"}</p>
+    <p class="feedback-bad">❌ Te faltaron por incluir: ${missing.map(w => `<strong>${w.en}</strong> (${w.es})`).join(", ") || "¡Incluiste todas las de hoy!"}</p>
+    ${nearMisses.length > 0 ? `<p class="feedback-warn">✏️ Posible error de escritura: escribiste <em>"${nearMisses[0].typed}"</em>, revisa si querías escribir <strong>"${nearMisses[0].expected}"</strong>.</p>` : ""}
+    ${glossikaNote}
+    <p class="muted" style="margin-top:8px;">💡 Oculta las palabras arriba, borra el cuadro y vuelve a intentar hasta mejorar tu puntaje.</p>
   `;
 }
 
 // ==========================================
-// 7. RENDERIZADO DE MISIONES Y RUTA DE 6 MESES
+// 7. RENDERIZADO DE MISIONES Y RUTA
 // ==========================================
 function escapeJsString(str) {
   return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
@@ -628,12 +740,18 @@ function renderMissionPanel() {
   if (state.currentMission === 0) {
     const dayDrills = getDailyDrills();
     const drill = dayDrills[state.drillIndex % dayDrills.length];
-    const modeLabel = state.month >= 3 ? "Assimil / Estructuras" : "Pimsleur / Oído y Voz";
+    const isAssimil = state.month >= 3;
+    const modeLabel = isAssimil ? "Pimsleur + Assimil (1–2 lecciones/día)" : "Pimsleur (Oído y Voz)";
     const safeTarget = escapeJsString(drill.targetEn);
+
+    const assimilExtra = isAssimil
+      ? `<p class="feedback-warn" style="margin-top:8px;">📖 Assimil: realiza 1 a 2 lecciones al día${state.month === 4 ? " aplicando repaso de lecciones anteriores" : ""}.</p>`
+      : "";
 
     panel.innerHTML = `
       <h2>🎧 Misión 1: ${modeLabel} (20 min) — Día Global ${globalDay}</h2>
       <p class="muted">Escucha la pista en español, responde en voz alta en inglés y verifica tu pronunciación.</p>
+      ${assimilExtra}
       <div class="checklist-box">
         <p class="muted">Frase ${(state.drillIndex % dayDrills.length) + 1} de ${dayDrills.length}:</p>
         <h3 style="margin: 8px 0;">🇪🇸 "${drill.promptEs}"</h3>
@@ -646,10 +764,16 @@ function renderMissionPanel() {
         <div id="speechFeedback" class="checklist-box" style="background: var(--bg); margin-top: 14px;">
           Presiona <strong>🔊 Escuchar Audio</strong> y luego <strong>🎙️ Hablar y Calificarme</strong>.
         </div>
+        <div class="checklist-box" style="background: var(--bg); margin-top: 14px;">
+          <label class="clock-label" for="rarAudioInput">📁 Cargar audio extraído de tu .rar (Pimsleur / Assimil MP3):</label>
+          <input id="rarAudioInput" type="file" accept="audio/*" onchange="handleLocalAudioFile(this)" style="margin-top:6px; color: var(--muted);" />
+          <audio id="localRarAudioPlayer" controls class="hidden" style="width:100%; margin-top:10px;"></audio>
+        </div>
       </div>
     `;
   } else if (state.currentMission === 1) {
     const song = SONGS_PLAYLIST[(globalDay - 1) % SONGS_PLAYLIST.length];
+    const subSongParams = state.month <= 2 ? "cc_load_policy=1&cc_lang_pref=es&hl=es" : "cc_load_policy=1&cc_lang_pref=en&hl=en";
     const lyricsHtml = song.lyrics.map(line => `
       <div style="margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px;">
         <div style="color: #fff; font-weight: 600;">🇺🇸 ${line.en}</div>
@@ -658,29 +782,37 @@ function renderMissionPanel() {
     `).join("");
 
     panel.innerHTML = `
-      <h2>🎵 Misión 2: Música y Letra (15 min)</h2>
-      <p class="muted">Reproduce la canción dentro de la aplicación y sigue la letra para acostumbrar el oído al ritmo natural.</p>
+      <h2>🎵 Misión 2: Música y Letra Completa (15 min)</h2>
+      <p class="muted">${state.month <= 2 ? "1era fase: sigue la canción en inglés con traducción completa al español para entender todo su significado." : "Sigue la canción y su letra para afianzar vocabulario y ritmo."}</p>
       <div class="grid-2">
         <div>
           <h4 style="margin-bottom: 8px;">${song.title}</h4>
           <div class="video-wrapper">
-            <iframe src="https://www.youtube.com/embed/${song.youtubeId}?cc_load_policy=1&cc_lang_pref=es" allowfullscreen></iframe>
+            <iframe src="https://www.youtube.com/embed/${song.youtubeId}?${subSongParams}" allowfullscreen></iframe>
           </div>
         </div>
         <div class="checklist-box" style="margin-top: 0;">
-          <h4>📜 Letra de Referencia</h4>
-          <div style="margin-top: 10px;">${lyricsHtml}</div>
+          <h4>📜 Letra y Traducción al Español</h4>
+          <div style="margin-top: 10px; max-height: 360px; overflow-y: auto; padding-right: 6px;">${lyricsHtml}</div>
         </div>
       </div>
     `;
   } else if (state.currentMission === 2) {
     const vid = SHORT_VIDEOS[(globalDay - 1) % SHORT_VIDEOS.length];
-    let subParams = "cc_load_policy=1&cc_lang_pref=es";
-    if (state.month === 3 || state.month === 4) subParams = "cc_load_policy=1&cc_lang_pref=en";
-    if (state.month >= 5) subParams = "cc_load_policy=0";
+    // 1era fase (Meses 1-2): Español | 2da fase (Meses 3-4): Inglés | 3era fase (Meses 5-6): Sin subtítulos
+    let subParams = "cc_load_policy=1&cc_lang_pref=es&cc_lang=es&hl=es";
+    if (state.month === 3 || state.month === 4) {
+      subParams = "cc_load_policy=1&cc_lang_pref=en&cc_lang=en&hl=en";
+    } else if (state.month >= 5) {
+      subParams = "cc_load_policy=0&hl=en";
+    }
+
+    const nativeTip = state.month >= 5
+      ? `<p class="feedback-ok" style="margin-top:8px;">🗣️ Fase 3: además de ver películas sin subtítulos, busca conversación con hablantes nativos de inglés.</p>`
+      : "";
 
     panel.innerHTML = `
-      <h2>🎬 Misión 3: Video / Serie por Nivel (15 min)</h2>
+      <h2>🎬 Misión 3: Películas / Videos por Fase (15 min)</h2>
       <p class="feedback-warn">${plan.subtitleRule}</p>
       <div class="grid-2">
         <div>
@@ -690,15 +822,18 @@ function renderMissionPanel() {
           </div>
         </div>
         <div class="checklist-box" style="margin-top: 0;">
-          <h4>🎯 Enfoque de la Sesión</h4>
+          <h4>🎯 Instrucción de la Fase</h4>
           <p style="margin: 8px 0;">${vid.tip}</p>
           <p class="muted">Etapa actual: ${plan.phase}.</p>
+          ${nativeTip}
         </div>
       </div>
     `;
   } else if (state.currentMission === 3) {
     const todayWords = getDailyWords();
     const estimatedWords = getEstimatedWordCount();
+    const glossikaExpr = getGlossikaExpression();
+
     const wordsDisplay = state.hideWordsForTest
       ? `<p class="feedback-warn">🙈 Palabras ocultas. ¡Escríbelas de memoria en el editor de abajo!</p>`
       : todayWords.map(w => `
@@ -709,32 +844,38 @@ function renderMissionPanel() {
           </div>
         `).join("");
 
-    const dictationText = escapeJsString(todayWords.map(w => w.ex).join(" "));
-    const dictationHint = state.month >= 5
-      ? `<button class="btn btn-sm btn-primary" onclick="speakEnglish('${dictationText}')">🎧 Escuchar Dictado del Día</button>`
+    const glossikaBlock = state.month >= 5
+      ? `
+        <div class="checklist-box" style="background: var(--bg); margin-top: 12px;">
+          <h4>🎧 Modo Glossika (Meta: 20–25 expresiones/día)</h4>
+          <p class="muted">1) Escucha la expresión en inglés. 2) Escríbela en inglés abajo. 3) Tradúcela al español. 4) Presiona <strong>Analizar</strong> para ver la frase y traducción exacta.</p>
+          <div class="hud-controls" style="justify-content: flex-start; margin-top: 8px;">
+            <button class="btn btn-sm btn-primary" onclick="speakEnglish('${escapeJsString(glossikaExpr.en)}')">🔊 Escuchar Expresión</button>
+          </div>
+          <p class="muted" style="margin-top:8px;">Referencia oculta hasta analizar: <em>"${glossikaExpr.en}"</em> → <em>"${glossikaExpr.es}"</em></p>
+        </div>
+      `
       : "";
 
     panel.innerHTML = `
       <h2>✍️ Misión 4: Vocabulario y Editor Evaluador (10 min)</h2>
-      <p class="muted">Vocabulario acumulado estimado: <strong>${estimatedWords} palabras</strong> (Meta Mes 1: 100 palabras). Memoriza, oculta las palabras y evalúate en el editor.</p>
+      <p class="muted">Vocabulario acumulado estimado: <strong>${estimatedWords} palabras</strong> (Meses 1–2: 100 palabras → Meses 3–4: 500 → Meses 5–6: 1,000). Memoriza, oculta las palabras y evalúate en el editor.</p>
       <div class="checklist-box">
         <div class="cycle-row">
-          <h4>📚 Palabras del Día — Mes ${state.month}, Día ${state.day}</h4>
-          <div class="hud-controls">
-            ${dictationHint}
-            <button class="btn btn-sm btn-ghost" onclick="toggleHideWords()">
-              ${state.hideWordsForTest ? "👁️ Mostrar Palabras" : "🙈 Ocultar para Evaluarme"}
-            </button>
-          </div>
+          <h4>📚 Palabras Clave — Mes ${state.month}, Día ${state.day}</h4>
+          <button class="btn btn-sm btn-ghost" onclick="toggleHideWords()">
+            ${state.hideWordsForTest ? "👁️ Mostrar Palabras" : "🙈 Ocultar para Evaluarme"}
+          </button>
         </div>
         <div style="margin-top: 10px;">${wordsDisplay}</div>
+        ${glossikaBlock}
       </div>
 
       <div class="checklist-box">
         <h4>📝 Editor de Evaluación Automática</h4>
-        <p class="muted">Escribe de memoria las palabras en inglés o redacta frases usando el vocabulario de hoy:</p>
-        <textarea id="userEditorInput" class="editor-box" placeholder="Escribe aquí las palabras o frases en inglés..."></textarea>
-        <button class="btn btn-accent" onclick="analyzeWrittenWords()">🔍 Analizar y Calificar mi Escritura</button>
+        <p class="muted">${state.month >= 5 ? "Escribe lo que escuchaste en inglés y su traducción al español:" : "Escribe de memoria las palabras en inglés o frases que recuerdes:"}</p>
+        <textarea id="userEditorInput" class="editor-box" placeholder="${state.month >= 5 ? "Escribe aquí la expresión en inglés y su traducción al español..." : "Escribe aquí las palabras o frases en inglés..."}"></textarea>
+        <button class="btn btn-accent" onclick="analyzeWrittenWords()">🔍 Analizar</button>
         <div id="editorAnalysisResult" class="checklist-box" style="background: var(--bg);"></div>
       </div>
     `;
@@ -760,7 +901,7 @@ function renderRoadmap() {
   document.getElementById("monthDetailBox").innerHTML = `
     <p><strong>🎯 Meta de vocabulario:</strong> ${plan.vocabGoal}</p>
     <p><strong>📺 Regla de subtítulos:</strong> ${plan.subtitleRule}</p>
-    <p><strong>🧠 Dinámica del mes:</strong> ${plan.methodNote}</p>
+    <p><strong>🧠 Dinámica de la fase:</strong> ${plan.methodNote}</p>
   `;
 }
 
@@ -776,6 +917,7 @@ document.getElementById("btnStartPause").addEventListener("click", () => {
     isRunning = true;
     document.getElementById("btnStartPause").textContent = "⏸ Pausar";
     timerInterval = setInterval(tick, 1000);
+    announceMissionStart();
   }
 });
 
