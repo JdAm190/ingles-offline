@@ -234,7 +234,8 @@ const PIMSLEUR_BANK = [
   { promptEs: "Muchas gracias por su ayuda.", targetEn: "Thank you very much for your help." }
 ];
 
-const GLOSSIKA_EXPRESSIONS = [
+// Banco base de expresiones Glossika (se combinan de forma única en cada uno de los 25 ítems diarios)
+const GLOSSIKA_BASE_EXPRESSIONS = [
   { en: "I have been trying to reach you all morning.", es: "He estado intentando comunicarte toda la mañana." },
   { en: "Could you explain that again in simpler words?", es: "¿Podrías explicar eso de nuevo con palabras más sencillas?" },
   { en: "It takes time to build a real habit.", es: "Toma tiempo construir un hábito real." },
@@ -242,7 +243,22 @@ const GLOSSIKA_EXPRESSIONS = [
   { en: "I did not catch the last part of what you said.", es: "No alcancé a captar la última parte de lo que dijiste." },
   { en: "Let us practice speaking every single day.", es: "Practiquemos hablar todos los días sin falta." },
   { en: "Do you know where I can find a good coffee shop?", es: "¿Sabes dónde puedo encontrar una buena cafetería?" },
-  { en: "I am getting used to listening without subtitles.", es: "Me estoy acostumbrando a escuchar sin subtítulos." }
+  { en: "I am getting used to listening without subtitles.", es: "Me estoy acostumbrando a escuchar sin subtítulos." },
+  { en: "Would you mind repeating that a little slower?", es: "¿Te importaría repetir eso un poco más despacio?" },
+  { en: "I am looking forward to speaking with native speakers.", es: "Tengo muchas ganas de hablar con hablantes nativos." },
+  { en: "That makes a lot of sense to me.", es: "Eso tiene mucho sentido para mí." },
+  { en: "I need to review this expression once more.", es: "Necesito repasar esta expresión una vez más." },
+  { en: "How long have you been studying English?", es: "¿Cuánto tiempo llevas estudiando inglés?" },
+  { en: "Let us keep going step by step.", es: "Sigamos adelante paso a paso." },
+  { en: "I can understand most of what they say now.", es: "Ahora puedo entender la mayor parte de lo que dicen." }
+];
+
+const GLOSSIKA_TIME_TAILS = [
+  { en: "today.", es: "hoy." },
+  { en: "in the morning.", es: "por la mañana." },
+  { en: "after work.", es: "después del trabajo." },
+  { en: "when I travel.", es: "cuando viajo." },
+  { en: "with confidence.", es: "con confianza." }
 ];
 
 // Canciones con letra más extensa y traducción al español para seguir el significado
@@ -364,9 +380,34 @@ function getDailyDrills() {
   return drills;
 }
 
-function getGlossikaExpression() {
+// Genera 25 expresiones diarias distintas para el día actual
+function getDailyGlossikaSet() {
   const globalDay = getGlobalDay();
-  return GLOSSIKA_EXPRESSIONS[(globalDay - 1) % GLOSSIKA_EXPRESSIONS.length];
+  const set25 = [];
+
+  for (let i = 0; i < 25; i++) {
+    const base = GLOSSIKA_BASE_EXPRESSIONS[(globalDay * 7 + i) % GLOSSIKA_BASE_EXPRESSIONS.length];
+    if (i < GLOSSIKA_BASE_EXPRESSIONS.length && globalDay % 2 === 1) {
+      set25.push({ en: base.en, es: base.es, number: i + 1 });
+    } else {
+      const tail = GLOSSIKA_TIME_TAILS[(globalDay + i) % GLOSSIKA_TIME_TAILS.length];
+      const cleanEn = base.en.replace(/[.?!]+$/, "");
+      const cleanEs = base.es.replace(/[.?!¿¡]+$/, "");
+      set25.push({
+        en: `${cleanEn} ${tail.en}`,
+        es: `${cleanEs} ${tail.es}`,
+        number: i + 1
+      });
+    }
+  }
+
+  return set25;
+}
+
+function getGlossikaExpression() {
+  const set25 = getDailyGlossikaSet();
+  const idx = ((state.glossikaIndex || 0) % set25.length + set25.length) % set25.length;
+  return set25[idx];
 }
 
 function getEstimatedWordCount() {
@@ -397,8 +438,13 @@ let state = JSON.parse(localStorage.getItem("ingles6m_autonomo_v1")) || {
   missionRemaining: MISSION_DURATIONS[0],
   sessionElapsed: 0,
   drillIndex: 0,
+  glossikaIndex: 0,
   hideWordsForTest: false
 };
+
+if (typeof state.glossikaIndex !== "number") {
+  state.glossikaIndex = 0;
+}
 
 let timerInterval = null;
 let isRunning = false;
@@ -701,7 +747,7 @@ function analyzeWrittenWords() {
     const exprPct = Math.round((hitCount / exprWords.length) * 100);
     glossikaNote = `
       <div class="checklist-box" style="background: var(--card-alt); margin-top: 10px;">
-        <strong>🎧 Comparación Glossika (${exprPct}% de palabras de la expresión):</strong>
+        <strong>🎧 Comparación Glossika — Expresión ${expr.number} de 25 (${exprPct}% de palabras coincidentes):</strong>
         <p style="margin-top:4px;">🇺🇸 Expresión exacta: <strong>${expr.en}</strong></p>
         <p>🇪🇸 Traducción exacta: <strong>${expr.es}</strong></p>
       </div>
@@ -847,12 +893,14 @@ function renderMissionPanel() {
     const glossikaBlock = state.month >= 5
       ? `
         <div class="checklist-box" style="background: var(--bg); margin-top: 12px;">
-          <h4>🎧 Modo Glossika (Meta: 20–25 expresiones/día)</h4>
-          <p class="muted">1) Escucha la expresión en inglés. 2) Escríbela en inglés abajo. 3) Tradúcela al español. 4) Presiona <strong>Analizar</strong> para ver la frase y traducción exacta.</p>
-          <div class="hud-controls" style="justify-content: flex-start; margin-top: 8px;">
-            <button class="btn btn-sm btn-primary" onclick="speakEnglish('${escapeJsString(glossikaExpr.en)}')">🔊 Escuchar Expresión</button>
+          <div class="cycle-row">
+            <h4>🎧 Modo Glossika — Expresión ${glossikaExpr.number} de 25 diarias</h4>
+            <button class="btn btn-sm btn-accent" onclick="nextGlossikaExpression()">25 Expresiones Diarias → (${glossikaExpr.number}/25)</button>
           </div>
-          <p class="muted" style="margin-top:8px;">Referencia oculta hasta analizar: <em>"${glossikaExpr.en}"</em> → <em>"${glossikaExpr.es}"</em></p>
+          <p class="muted" style="margin-top:6px;">1) Escucha la expresión en inglés (permanece oculta hasta analizar). 2) Escríbela en inglés abajo. 3) Tradúcela al español. 4) Presiona <strong>Analizar</strong> para ver la frase y traducción exacta.</p>
+          <div class="hud-controls" style="justify-content: flex-start; margin-top: 8px;">
+            <button class="btn btn-sm btn-primary" onclick="speakEnglish('${escapeJsString(glossikaExpr.en)}')">🔊 Escuchar Expresión ${glossikaExpr.number}/25</button>
+          </div>
         </div>
       `
       : "";
@@ -886,6 +934,14 @@ function nextDrill() {
   state.drillIndex++;
   saveState();
   renderMissionPanel();
+}
+
+function nextGlossikaExpression() {
+  state.glossikaIndex = ((state.glossikaIndex || 0) + 1) % 25;
+  saveState();
+  renderMissionPanel();
+  const clearResult = document.getElementById("editorAnalysisResult");
+  if (clearResult) clearResult.innerHTML = "";
 }
 
 function toggleHideWords() {
@@ -949,6 +1005,7 @@ document.getElementById("btnNextDay").addEventListener("click", () => {
   state.missionRemaining = MISSION_DURATIONS[0];
   state.sessionElapsed = 0;
   state.drillIndex = 0;
+  state.glossikaIndex = 0;
   state.hideWordsForTest = false;
   saveState();
   updateHUD();
@@ -961,6 +1018,7 @@ document.getElementById("btnPrevMonth").addEventListener("click", () => {
     state.month--;
     state.day = 1;
     state.drillIndex = 0;
+    state.glossikaIndex = 0;
     state.hideWordsForTest = false;
     saveState();
     updateHUD();
@@ -974,6 +1032,7 @@ document.getElementById("btnNextMonth").addEventListener("click", () => {
     state.month++;
     state.day = 1;
     state.drillIndex = 0;
+    state.glossikaIndex = 0;
     state.hideWordsForTest = false;
     saveState();
     updateHUD();
